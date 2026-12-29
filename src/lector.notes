@@ -1,0 +1,113 @@
+# Generado por tools/anota.py a partir de src/lector.mano. No se edita.
+L 0x0100 lee_los_cinco_bloques Un anuncio, la presentacion, los creditos con el menu y las dos mitades del juego
+L 0x015C lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX
+L 0x01EF espera_dos_cambios Un pulso entero de la cinta
+L 0x01F3 espera_un_cambio De la senal del casete, y mueve el color del borde
+L 0x0216 acaba_de_leer Para el motor y deja el borde como estaba
+L 0x022F se_borra_y_se_para Si la cinta falla: borra la memoria y se queda ahi
+D 0x022E 0x022F hueco_022E A cero
+D 0x0248 0x0249 hueco_0248 A cero
+C 0x0100 la rutina: el anuncio o la presentacion recien leidos
+C 0x0109 acarreo: lee_los_cinco_bloques dice que no
+C 0x010a la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x010d no: si la cinta falla
+C 0x0110 ensenia el anuncio
+C 0x0113 la rutina: el anuncio o la presentacion recien leidos
+C 0x011c acarreo: lee_los_cinco_bloques dice que no
+C 0x011d la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x0120 no: si la cinta falla
+C 0x0123 el anuncio o la presentacion recien leidos
+C 0x012f acarreo: lee_los_cinco_bloques dice que no
+C 0x0130 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x0133 no: si la cinta falla
+C 0x0136 los creditos y el menu; la segunda vez, el juego
+C 0x0139 la rutina: los creditos y el menu; la segunda vez, el juego
+C 0x0142 acarreo: lee_los_cinco_bloques dice que no
+C 0x0143 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x0146 no: si la cinta falla
+C 0x0152 acarreo: lee_los_cinco_bloques dice que no
+C 0x0153 la LD-BYTES del Spectrum, con los puertos del MSX
+C 0x0156 no: si la cinta falla
+C 0x0159 los creditos y el menu; la segunda vez, el juego
+C 0x015c la rutina: para el motor y deja el borde como estaba
+C 0x015f guarda HL: se saca mas adelante, en otra parte
+C 0x0160 guarda A y banderas: hace falta para otra cosa (el motor del casete)
+C 0x0163 el motor del casete
+C 0x0167 elige el registro del PSG
+C 0x0169 lee del PSG
+C 0x016b A cero
+C 0x0170 elige el registro del PSG
+C 0x0174 su valor
+C 0x0178 elige el registro del PSG
+C 0x017a A y banderas otra vez, como en 0x0160
+C 0x017c guarda A en el otro juego
+C 0x017e sin interrupciones mientras: de la senal del casete
+C 0x0183 de la senal del casete, y mueve el color del borde
+C 0x0186 no: atras, a 0x0183: de la senal del casete
+C 0x018b repite desde 0x018B, B vueltas
+C 0x018e queda algo en HL?
+C 0x018f cero si los dos bytes de HL lo son
+C 0x0190 no: atras, a 0x018B
+C 0x0192 un pulso entero de la cinta
+C 0x0195 no: atras, a 0x0183: de la senal del casete
+C 0x0199 un pulso entero de la cinta
+C 0x019c no: atras, a 0x0183: de la senal del casete
+C 0x01a1 no: atras, a 0x0183: de la senal del casete
+C 0x01a4 no: atras, a 0x0197: un pulso entero de la cinta
+C 0x01a8 de la senal del casete, y mueve el color del borde
+C 0x01ab no: atras, a 0x0183: de la senal del casete
+C 0x01b0 no: atras, a 0x01A6: de la senal del casete
+C 0x01b2 de la senal del casete, y mueve el color del borde
+C 0x01b5 sale de lee_un_bloque si espera_un_cambio vuelve con NC
+C 0x01ba adelante, a 0x01D4: un pulso entero de la cinta
+C 0x01bc recupera el A guardado
+C 0x01bd no: adelante, a 0x01C4
+C 0x01c2 adelante, a 0x01CE
+C 0x01c7 sale de lee_un_bloque si no es cero
+C 0x01cb DE al byte siguiente, para la proxima
+C 0x01cc adelante, a 0x01D0: un pulso entero de la cinta
+C 0x01ce IX al byte siguiente
+C 0x01d1 guarda A en el otro juego: un pulso entero de la cinta
+C 0x01d6 un pulso entero de la cinta
+C 0x01d9 sale de lee_un_bloque si espera_dos_cambios vuelve con NC
+C 0x01e1 no: atras, a 0x01D6: un pulso entero de la cinta
+C 0x01e7 DE es cero?
+C 0x01e8 cero si los dos bytes de DE lo son
+C 0x01e9 no: atras, a 0x01BC
+C 0x01ee sale con las banderas de esa comparacion de lee_un_bloque
+C 0x01ef de la senal del casete, y mueve el color del borde
+C 0x01f2 sale de espera_dos_cambios si espera_un_cambio vuelve con NC
+C 0x01f6 no: atras, a 0x01F5
+C 0x01f8 mira si A es cero
+C 0x01fb sale de espera_un_cambio si es cero
+C 0x01fe lee del PSG
+C 0x0204 si: atras, a 0x01F9
+C 0x020e al VDP
+C 0x0212 al VDP
+C 0x0214 acarreo: espera_un_cambio dice que no
+C 0x0215 sale con acarreo de espera_un_cambio
+C 0x021a el motor del casete
+C 0x021e elige el registro del PSG
+C 0x0220 A cero
+C 0x0223 su valor
+C 0x0227 al VDP
+C 0x022b al VDP
+C 0x022d fin de acaba_de_leer
+C 0x022f la rutina: un anuncio, la presentacion, los creditos con el menu y las dos mitades del juego
+C 0x0238 copia un anuncio
+C 0x023a A cero
+C 0x0243 copia A cero
+C 0x0245 adelante, a 0x0245
+L 0x0183 lee_un_bloque_1
+L 0x018b lee_un_bloque_2
+L 0x0197 lee_un_bloque_3
+L 0x01a6 lee_un_bloque_4
+L 0x01bc lee_un_bloque_5
+L 0x01c4 lee_un_bloque_6
+L 0x01ce lee_un_bloque_7
+L 0x01d0 lee_un_bloque_8
+L 0x01d4 lee_un_bloque_9
+L 0x01d6 lee_un_bloque_10
+L 0x01f5 espera_un_cambio_1
+L 0x01f9 espera_un_cambio_2
+L 0x0245 se_borra_y_se_para_1

@@ -1,0 +1,535 @@
+# Mad Mix 2, juego: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.txt y work/gen.py)
+L 0x1060 entrada Salta al principio
+L 0x37E3 empieza_el_programa Musica, pantalla y marco
+L 0x37EF partida_nueva Cuenta las partidas: el poder dura mas cuantas mas se juegan
+L 0x37F9 suma_una_partida Y de ahi, lo que se alarga el poder
+L 0x380F espera_el_fuego Con PRESS FIRE TO START
+L 0x382E empieza_un_nivel Su ficha, su laberinto y sus bolas
+L 0x384B empieza_una_vida Todos a su sitio, y READY
+L 0x3886 una_vuelta_de_la_partida Mover y pintar
+L 0x388F mueve_y_pinta Los bichos, el laberinto, y de atras adelante
+L 0x38E4 mueve_a_mad_mix El mando, el salto, los empujones y lo que pisa
+L 0x3901 mira_la_pausa Y si le estan empujando no manda el jugador
+L 0x391D mira_el_fuego Solo cuenta el momento de apretarlo
+L 0x3935 elige_el_rumbo_de_mad_mix La direccion pedida, si por ahi hay paso; si no, la que llevaba
+L 0x3955 se_queda_con_el_rumbo Y si estaba parado tambien vale
+L 0x396B anda_mad_mix Dos pasos por vuelta; con prisa, ocho
+L 0x39BF sigue_el_salto Una linea de la lista: altura, sombra, bolas enterradas y sonido
+L 0x39D2 paso_del_salto Suma a la altura y al dibujo
+L 0x39FA guarda_por_donde_va_el_salto En cero, no esta saltando
+L 0x39FE gasta_el_poder Con el poder descuenta; al final parpadea el color
+L 0x3A0C gasta_uno Uno por vuelta
+L 0x3A21 parpadea_el_color En las ultimas treinta vueltas
+L 0x3A4B anda B pasos hacia las direcciones de A: 1 arriba a la derecha, 2 abajo a la izquierda, 4 abajo a la derecha, 8 arriba a la izquierda
+L 0x3A4C un_paso Y mira por donde hay paso
+L 0x3A78 filtra_la_direccion Quita las que dan a una pared
+L 0x3A92 con_las_de_antes Entre casilla y casilla valen las del ultimo cruce
+L 0x3A97 salidas_del_cruce Las cuatro casillas que se juntan ahi, un bit cada una
+L 0x3AC6 se_puede_pisar A, su clase; por el rodillo, solo si lo esta empujando
+L 0x3AD8 clase_de_la_casilla De 0, pared, a 10
+L 0x3B22 salidas_para_un_bicho Las cuatro casillas del cruce; entre cruces, la que lleva
+L 0x3B59 pinta_a_mad_mix La sombra, el cuerpo y el pie
+L 0x3B6A anima_a_mad_mix Cuatro dibujos por direccion
+L 0x3B9E dibujo_con_su_gesto Contento, con poder, con la boca abierta
+L 0x3BB5 pinta_las_tres_partes Cada una a su altura
+L 0x3BED pinta_la_sombra Mas pequenia cuanto mas alto
+L 0x3C01 elige_el_gesto Con el poder no parpadea
+L 0x3E08 pisa_la_casilla Solo en el centro, y segun su clase
+L 0x3E29 salta_a_su_rutina Con HL en la casilla
+L 0x3E3A abre_la_boca Si lo que viene se come
+L 0x3FDE pisa_suelo_vacio Envenenado, va dejando bolas y se descuentan
+L 0x4006 come_una_bola Diez puntos; y si ya son tantas, sale el de la prisa
+L 0x401D suma_y_suena A puntos
+L 0x4025 traga Le pone la cara de comer
+L 0x4042 mira_si_sale_el_de_la_prisa En cuatro cuentas de bolas comidas
+L 0x406B come_la_bola_gorda El poder, cuarenta puntos
+L 0x40A4 come_la_bola_mala Cien vueltas sin poder comer, saltando poco y soltando bolas
+L 0x40B6 come_la_enterrada Solo si acaba de caer de un salto y la ha hecho asomar
+L 0x40CD una_bola_mas Una bola mas
+L 0x40D5 resbala_arriba Las rayas que echan hacia arriba a la derecha
+L 0x40EB lanza_por_las_rayas Cuatro vueltas sin mandar
+L 0x40FD resbala_abajo Las rayas que echan hacia abajo a la izquierda
+L 0x4115 pisa_el_paso_del_rodillo Nada
+L 0x4117 da_la_vuelta_de_antes Le hacia dar la vuelta; delante hay un ret y nadie llega
+L 0x412B sale_el_guante Un punietazo con muelle, si no va por el aire
+L 0x4151 pisa_el_cepo Ahi solo se da un saltito
+L 0x416D pinta_las_vidas Hasta cuatro caras, abajo
+L 0x41BB mueve_las_rayas Las de dos clases, al reves una de otra
+L 0x41D7 monta_el_laberinto Cada bloque son cuatro casillas
+L 0x41E9 fila_de_bloques Treinta y dos
+L 0x41EE un_bloque_del_laberinto Sus cuatro losetas
+L 0x4220 cuenta_las_bolas Las sueltas y las enterradas
+L 0x4251 a_puntos_de_la_pantalla La X vale por dos, y la altura se resta
+L 0x4261 coloca_la_ventana Siempre con Mad Mix en el centro
+L 0x4289 donde_se_ve De sitio del mundo a sitio de la ventana; con acarreo, no se ve
+L 0x42DF no_se_ve_por_un_lado Con acarreo
+L 0x4359 losetas_en_orden Cada una, ella misma
+L 0x4365 pon_la_ficha_del_nivel Con acarreo deja como estan los rodillos, las bolas de piedra y las macetas
+L 0x43B2 letrero_del_nivel STAGE y su numero
+L 0x43C7 espera_que_pulse Que suelte y que apriete algo
+L 0x43CD pinta_los_que_revientan Seis a la vez, cada uno con su lista
+L 0x43D3 uno_que_revienta Y al final sus puntos
+L 0x4416 revienta El que esta en IX, con la lista A
+L 0x4437 busca_hueco_para_reventar En seis
+L 0x449D suma_puntos A decenas; el marcador lleva un cero pintado detras
+L 0x44D6 numero_a_letras Cinco cifras, por restas
+L 0x44E1 una_cifra La potencia de diez de IX
+L 0x4501 pon_una_cifra En el texto
+L 0x4515 mueve_los_fantasmas Dos pasos por vuelta; con el poder, uno
+L 0x4538 un_fantasma Se mueve, mira si toca, y se pinta en dos partes
+L 0x45AD pinta_el_fantasma De frente o de espaldas
+L 0x45D2 fantasma_siguiente Fantasma siguiente
+L 0x45DD fantasma_asustado Encogido
+L 0x4647 mueve_los_vampiros Los que plantan bolas malas
+L 0x4656 un_vampiro Mientras planta no anda
+L 0x46E0 pinta_al_vampiro La capa y la cabeza
+L 0x4714 vampiro_siguiente Vampiro siguiente
+L 0x471F crece_la_bola_mala Un dibujo cada ocho vueltas
+L 0x4747 mira_si_planta En suelo ya comido, y al azar
+L 0x4788 mueve_las_calaveras Las que empujan
+L 0x4797 una_calavera No mata: empuja y hace saltar
+L 0x47DE empuja_la_calavera Catorce vueltas en su direccion
+L 0x4803 pinta_la_calavera Las dos partes, abriendo la boca
+L 0x4856 calavera_siguiente Calavera siguiente
+L 0x4894 mueve_los_monstruos Los que entierran bolas a pisotones
+L 0x48A3 un_monstruo Anda a saltos
+L 0x4909 mira_si_te_pisa Solo por debajo de cierta altura
+L 0x4920 pinta_al_monstruo El cuerpo y el pelo
+L 0x496E monstruo_siguiente Monstruo siguiente
+L 0x4979 entierra_la_bola Cae encima, y se hunde
+L 0x49BC ya_esta_enterrada Ya esta enterrada
+L 0x49DF mueve_un_bicho Lo que le falta por salir, o un paso; con acarreo, no se ve
+L 0x4A11 bicho_saliendo Asoma del pozo
+L 0x4A22 bicho_en_marcha Las bolas de piedra, los rodillos y el paso
+L 0x4A32 bicho_aplastado Se queda un momento, y revienta
+L 0x4A39 devuelve_al_pozo Revienta, y volvera a salir de uno de los dos
+L 0x4A57 a_su_pozo A esperar otra vez
+L 0x4A6F choca_con_las_bolas_de_piedra Si rueda, lo aplasta; si no, da la vuelta
+L 0x4ABF rompe_la_bola_de_piedra El monstruo puede con ella
+L 0x4AD6 da_la_vuelta_ante_la_bola Da la vuelta ante la bola
+L 0x4AE8 bola_de_piedra_siguiente Bola de piedra siguiente
+L 0x4AF4 choca_con_los_rodillos Si lo estan empujando, lo aplasta; el monstruo salta por encima
+L 0x4B1F salta_el_rodillo Salta el rodillo
+L 0x4B2B da_la_vuelta_ante_el_rodillo Da la vuelta ante el rodillo
+L 0x4B3D rodillo_siguiente Rodillo siguiente
+L 0x4B49 esta_en_el_cuadro Acarreo, si el sitio cae dentro
+L 0x4B72 no_esta_en_el_cuadro No esta en el cuadro
+L 0x4BA4 mueve_los_rodillos Los que tapan un paso
+L 0x4C0F empuja_el_rodillo Lo pasa al otro lado de Mad Mix
+L 0x4C5F rodillo_a_su_sitio_nuevo Rodillo a su sitio nuevo
+L 0x4C70 mira_si_abre_el_paso Si Mad Mix esta pegado a el
+L 0x4CA3 mueve_las_bolas_de_piedra Las que se empujan
+L 0x4CF2 una_bola_de_piedra Si la tocas, sale rodando
+L 0x4D1E sigue_rodando Cada vez mas despacio
+L 0x4D30 paso_y_dibujo_de_la_bola Paso y dibujo de la bola
+L 0x4D56 acaba_en_una_casilla No se queda entre dos
+L 0x4D69 rueda B pasos, rebotando
+L 0x4DA6 rebota Hacia una salida al azar
+L 0x4DE5 anda_un_bicho B pasos, eligiendo en cada cruce
+L 0x4E1F elige_rumbo_de_bicho Hacia Mad Mix o huyendo, y a veces al azar
+L 0x4E40 no_da_la_vuelta De las salidas quita la de atras
+L 0x4E62 sigue_a_mad_mix Sigue a mad mix
+L 0x4E6D hacia_donde_esta_mad_mix Dos bits; con acarreo, en la misma fila
+L 0x4E9F esta_pegado_a_mad_mix Para empujar; con acarreo, si
+L 0x4F44 se_tocan Mad Mix y ese sitio, con acarreo; A, si esta detras
+L 0x4F9A mueve_la_vida_extra La pompa con patas
+L 0x4FF2 pinta_la_vida_extra Da saltitos
+L 0x5026 huye_la_vida_extra Hay que ponerse justo encima
+L 0x50AD mueve_al_de_la_prisa El que sale cada tantas bolas
+L 0x50E6 mira_si_deja_una_bola Al irse, en suelo vacio
+L 0x5108 gasta_su_tiempo Ciento cincuenta vueltas
+L 0x5113 se_va_el_de_la_prisa Revienta sin puntos
+L 0x511E corre_el_de_la_prisa Si lo alcanzas, corres tu
+L 0x515D pinta_al_de_la_prisa Pinta al de la prisa
+L 0x51BB mueve_las_macetas Con una encima del pozo no sale nadie
+L 0x51FC una_maceta Se empuja; en el pozo se queda y al final salta por los aires
+L 0x5234 encaja_en_el_pozo Encaja en el pozo
+L 0x523E mira_si_la_empujan Mira si la empujan
+L 0x528B maceta_en_el_pozo Su lista de tiempos y alturas
+L 0x529B paso_de_la_maceta Paso de la maceta
+L 0x5303 pinta_el_pozo El que este mas cerca de la vista
+L 0x532B pinta_el_guante Y el muelle
+L 0x5378 salta_con_el_guante Mad Mix, por los aires
+L 0x53C4 toca_a_uno_malo Con el poder es el quien revienta
+L 0x53CF revienta_el_malo Revienta el malo
+L 0x53D2 muere C, de que: 0 punietazo, 1 aplastado, 2 bicho
+L 0x53EE empieza_a_morir Cuanto dura cada muerte
+L 0x5406 anima_la_muerte Y al acabar, una vida menos
+L 0x541E muere_pinchado Se hincha y sale volando
+L 0x5434 pierde_una_vida Salvo con la clave
+L 0x5448 muere_aplastado Hecho una torta
+L 0x5460 mira_si_ha_acabado Todas las bolas: OK, y el nivel siguiente
+L 0x5487 nivel_siguiente Tras el 9, el 1; cada tres cambian los dibujos
+L 0x54AA se_acaba_la_partida GAME OVER, y otra sin volver a poner los dibujos de los tres primeros
+L 0x555A ensenia_la_ventana En la interrupcion no: aqui mismo
+L 0x556A interrupcion Musica y sonidos
+L 0x55A1 pinta_una_figura Con su mascara; el bit 7, del reves
+L 0x55C0 pinta_del_derecho Si se sale por arriba o por abajo, solo lo que cabe
+L 0x55EB linea_en_su_sitio Tres bytes, sin correr
+L 0x560B linea_corrida Cuatro puntos a la derecha
+L 0x565F pinta_del_reves De derecha a izquierda, y girando cada byte
+L 0x569C linea_del_reves Tres bytes, con la pila
+L 0x56C8 linea_del_reves_corrida Cuatro puntos
+L 0x5730 recorta_por_arriba Cuantas lineas se ven
+L 0x574B linea_del_bufer HL, el byte de la linea B y la columna C
+L 0x5760 linea_del_bufer_de_antes Con la correccion de la ventana; nadie la llama
+L 0x577A desplaza_la_ventana Lo que se corre el bufer entre casilla y casilla
+L 0x578C lee_el_mando E: fuego, arriba, abajo, izquierda, derecha y pausa
+L 0x5795 lee_el_teclado Las cinco
+L 0x579D una_del_mando Bit a bit
+L 0x57B1 lee_la_pausa Siempre del teclado
+L 0x57BF mira_una_tecla Z si esta pulsada
+L 0x57CC lee_la_palanca El registro 14 del PSG, y lo ordena igual que el teclado
+L 0x5800 espera_que_apriete Fuego, una direccion o una tecla cualquiera
+L 0x580E espera_que_suelte Todo
+L 0x581D fila_del_teclado_de_antes Nadie la llama
+L 0x582B hay_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x5840 ensenia_un_dibujo D filas de E casillas, de la memoria a la VRAM
+L 0x5865 linea_siguiente_en_la_vram Al acabar una casilla pasa a la de al lado
+L 0x5873 casilla_a_vram De B y C a HL
+L 0x588C colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x58BF borra_todo_de_antes Nadie la llama
+L 0x58D4 suelto_apaga_los_sprites Dentro de la que nadie llama
+L 0x58DA borra_la_pantalla Los colores, en negro
+L 0x58E8 escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x5906 una_letra Sus ocho puntos y su color
+L 0x5993 escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x5AF1 numero_al_azar Con el registro R y el de antes
+L 0x5B02 pinta_el_marco Las torres, columna a columna: cuantos y que byte
+L 0x5B25 byte_del_marco En la linea D y la columna E
+L 0x5B3F colorea_el_marco Cuantas casillas y que color
+L 0x5B62 una_casilla_de_color Sus ocho lineas
+L 0x5B7D manda_la_ventana Dieciocho filas: arriba, medio y abajo
+L 0x5BAB manda_un_tercio_entero Por columnas, ocho filas
+L 0x5BEC manda_parte_de_un_tercio Por columnas, A filas
+L 0x5C31 colorea_la_ventana Solo si ha cambiado el color
+L 0x5C67 cuadro_de_un_color Dieciocho columnas
+L 0x5C7D pinta_el_laberinto En el bufer, y corrido cuatro puntos si hace falta
+L 0x5CAF filas_a_medias Las lineas de la primera o de la ultima fila
+L 0x5CFD filas_enteras Siete losetas de ancho
+L 0x5D05 una_loseta Dieciseis lineas de cuatro bytes
+L 0x5DFE pinta_el_laberinto_corrido Con las losetas de cinco bytes
+L 0x5E21 dibujo_de_la_loseta HL, sus 64 bytes
+L 0x5E3A filas_a_medias_corridas Filas a medias corridas
+L 0x5E90 filas_enteras_corridas Filas enteras corridas
+L 0x5E98 una_loseta_corrida Dieciseis lineas de cinco bytes; la primera se junta con la de al lado
+L 0x5FE2 dibujo_de_la_loseta_corrida HL, sus 80 bytes
+L 0x6005 casilla_de_la_ventana HL, la de la esquina
+L 0x602C casilla_del_sitio HL, la de DE, BC
+L 0x6050 columna_siguiente Tras la 63 vuelve a la 0
+L 0x605F a_la_columna_de_al_lado A la columna de al lado
+L 0x6062 pinta_las_estrellas Sesenta, donde solo hay negro
+L 0x6068 una_estrella Mira que no haya nada alrededor
+L 0x61E8 prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x61F9 manda_los_registros Los ocho del VDP
+L 0x6214 borra_los_puntos Los 16 KB
+L 0x621E llena_los_colores Todos con el valor de B
+L 0x6231 llena_los_nombres Por columnas de ocho casillas
+L 0x624A enciende_la_pantalla El registro 1
+L 0x6255 llena_la_vram BC bytes con el valor de A
+L 0x6265 un_byte_a_vram A, en HL
+L 0x6270 lee_la_vram_de_antes Nadie la llama
+L 0x627A copia_a_vram BC bytes de HL a DE
+L 0x628C copia_a_vram_de_antes Nadie la llama
+L 0x629D apunta_para_escribir HL, la direccion de la VRAM
+L 0x62AA apunta_para_leer Solo la usa la que nadie llama
+L 0x62C2 color_del_msx El color del Spectrum que hay en A, traducido
+L 0x62D1 apunta_para_escribir_de Con DE; nadie la llama
+L 0x6380 mueve_las_momias Las bolas vendadas
+L 0x638F una_momia No mata: empuja; pero entre dos, si
+L 0x63E3 empuja_la_momia Tres vueltas en su direccion
+L 0x63F5 pinta_la_momia Pinta la momia
+L 0x6437 momia_siguiente Momia siguiente
+L 0x6471 apunta_una_figura En la lista, por orden de fondo: C, cuantas partes
+L 0x6484 busca_su_sitio Detras de las que esten mas abajo
+L 0x6495 abre_hueco Corre el resto de la lista
+L 0x64B4 es_la_ultima Es la ultima
+L 0x64B7 apunta_otra_parte De la misma figura
+L 0x64BC guarda_la_parte Donde y cual
+L 0x64CA pinta_las_apuntadas Solo las que estan por encima de la linea C
+L 0x64D4 una_apuntada Una apuntada
+L 0x64ED pinta_sus_partes Y la marca como ya pintada
+L 0x650B descomprime_el_laberinto Un cero y N son N ceros
+L 0x6511 un_byte_del_laberinto Un byte del laberinto
+L 0x651E unos_ceros Unos ceros
+L 0x652F acaba_el_laberinto Quinientos ceros detras
+L 0x66DE pon_el_conjunto A: 0, 1 o 2; losetas, bloques y fichas
+L 0x6711 corre_las_losetas Copia de las 56 corrida cuatro puntos, para ir de medio byte en medio byte
+L 0x671C una_loseta_a_correr Una loseta a correr
+L 0x6734 un_punto_a_la_derecha Las ochenta posiciones
+L 0x9DD4 empieza_la_musica Sus tres voces
+L 0x9DEF calla_la_musica Las tres voces, a nada
+L 0x9E04 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x9E23 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x9E31 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x9E50 lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x9E5F es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x9E72 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x9E8A deja_la_partitura Guarda por donde va y pone la duracion
+L 0x9E9C sigue_la_nota Un cuadro menos de esta nota
+L 0x9EB1 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x9EF2 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x9F55 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x9F87 envolvente_del_ruido Mueve el periodo del ruido
+L 0x9FD1 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x9FE9 arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0xA001 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0xA01D orden_volumen El byte que sigue es el volumen
+L 0xA026 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0xA03B orden_mezcla Tono, ruido o los dos
+L 0xA046 orden_fin Calla la voz
+L 0xA06B orden_tempo Saca el tempo de una division
+L 0xA085 orden_ruido Fija el periodo del ruido
+L 0xA099 orden_silencio Espera sin tocar
+L 0xA09D orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0xA0AC orden_ligadura Suma varias duraciones
+L 0xA0CF orden_dan_vueltas Marca que envolventes se repiten
+L 0xA0E3 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0xA12C orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0xA166 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0xA183 orden_frase Salta a una frase y guarda por donde iba
+L 0xA19F orden_fin_de_frase Vuelve a donde estaba
+L 0xA1B0 orden_transporte Sube o baja las notas de esta voz
+L 0xA1BA transporte_de_la_voz HL, donde se guarda
+L 0xA1C5 multiplica HL = A por DE
+L 0xA1DA divide BC entre DE
+L 0xA1F4 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0xA201 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0xA777 mira_la_v Quita y pone la musica
+L 0xA791 suena_lo_pedido Un sonido por su numero
+L 0xA8DE tabla_de_bytes_girados 256, en 0xCA00
+L 0xB6D2 pon_la_interrupcion Un jp a la nuestra en 0x0038
+L 0xB6E3 suelto_vuelve Nadie lo llama
+C 0x37E3 la pila, justo debajo de lo que dejo el menu
+C 0x37F3 hasta 20 partidas, de una en una
+C 0x37F7 de la 21 en adelante, como si fueran 60
+C 0x3802 ocho vueltas mas de poder por partida
+C 0x3815 fuego
+C 0x3819 el nivel por el que se empieza: el 1, si no se ha tocado 0x1001
+C 0x3829 tres vidas de repuesto
+C 0x3842 sin acarreo: la ficha entera
+C 0x3858 con acarreo: vuelve a poner los bichos, pero no los pozos, los rodillos ni las macetas
+C 0x38BF lo que pisa Mad Mix, segun su altura
+C 0x38C7 lo que esta por detras de esa linea se pinta antes que el
+C 0x38CD y ahora lo de delante
+C 0x38D2 200: todo lo que quede
+C 0x3913 si le empujan, manda la direccion del empujon
+C 0x3918 la H: hasta que se pulse otra cosa
+C 0x3925 el fuego
+C 0x3989 con prisa, ocho pasos en vez de dos
+C 0x39B2 envenenado no puede dar el salto bueno
+C 0x39C0 el final de la lista
+C 0x39C8 estaba muerto y ha caido
+C 0x39E6 que dibujo de bola enterrada se ve: al caer, asoman
+C 0x3A0A cara de asco
+C 0x3A3A quedan menos de treinta
+C 0x3A45 parpadea el brillo: el papel, claro y oscuro
+C 0x3ACE solo el rodillo tiene dos respuestas
+C 0x3C13 una de cada 64 veces, pestaniea
+C 0x3E13 0: una pared, no hace nada
+C 0x3E15 el cepo vale en toda la casilla
+C 0x3E19 lo demas, solo en el centro justo
+C 0x3E44 si va por el aire no abre la boca
+C 0x3FE7 por el aire no las suelta
+C 0x3FF7 vuelve a haber una bola
+C 0x3FFC y se descuenta de las comidas
+C 0x4006 envenenado, no come
+C 0x400F por el aire, tampoco
+C 0x4012 suelo vacio
+C 0x401B una decena
+C 0x4079 cuatro decenas
+C 0x4083 lo que dura en este nivel
+C 0x4086 mas ocho por cada partida jugada
+C 0x40B0 cien vueltas
+C 0x40C0 solo en los dos dibujos del medio de los cuatro, los que asoman
+C 0x40C3 un agujero vacio
+C 0x40C8 cinco decenas
+C 0x40DF cruzandolas de lado, un empujon mas flojo
+C 0x40E6 si venia de cara, seis pasos; si no, ocho
+C 0x4115 aqui se corta: lo que sigue le daba la vuelta a Mad Mix
+C 0x4130 a poca altura si le da
+C 0x4139 veinte vueltas de muelle
+C 0x413B el muelle, fuera
+C 0x4151 el salto que toca, si aprieta, es el corto
+C 0x416D y el marcador
+C 0x4186 aunque tenga mas, cuatro
+C 0x41F3 cuatro bytes por bloque
+C 0x4241 una bola suelta
+C 0x4245 o enterrada
+C 0x4270 0x60: la mitad de la ventana, 96 puntos
+C 0x4277 y 76 lineas por encima
+C 0x4280 de cuatro en cuatro puntos
+C 0x453D dos pasos
+C 0x453F con poder, un paso
+C 0x4742 la loseta de ese paso, en su sitio
+C 0x475F solo si no hay nada en el suelo
+C 0x47E5 quince vueltas de empujon
+C 0x47F2 el golpe
+C 0x47FD y un salto, si no iba ya por el aire
+C 0x498C solo si es una bola suelta
+C 0x4990 si se fija poco, entierra menos
+C 0x4A01 hay una maceta encima
+C 0x4A5D uno de los dos pozos, al azar
+C 0x4AAE las decenas: 5 la calavera, 8 el vampiro, 10 el fantasma y la momia
+C 0x4ABF el monstruo: la bola es la que se rompe
+C 0x4B25 ocho pasos de salto
+C 0x4E33 las dos ultimas cifras son iguales en los nueve niveles: esto da siempre lo mismo
+C 0x5058 solo si esta en medio de la ventana, debajo de Mad Mix: con rozarla no basta
+C 0x5070 se acaba
+C 0x507A hasta cuatro
+C 0x50C8 ciento cincuenta vueltas
+C 0x50FB donde se habia comido, deja otra
+C 0x5147 lo mismo que dura el poder
+C 0x5214 justo encima del pozo
+C 0x53D6 ya se estaba muriendo
+C 0x53F3 bicho, 36 vueltas
+C 0x53F7 aplastado, 18
+C 0x53FB punietazo, 17
+C 0x543C la marca de la clave SPABILAO
+C 0x5441 con ella no se resta
+C 0x546A aun quedan bolas
+C 0x5481 los niveles van de 0 a 8
+C 0x548B cambia de grupo tras el 3
+C 0x5492 y tras el 6
+C 0x549B nadie lo pone: con un 1, GAME OVER volveria al principio del grupo
+C 0x54BA sin devolver los dibujos del castillo: si acabas en el 4 o mas, STAGE 1 es otro laberinto
+C 0x5B83 24 bytes: la ventana son 192 puntos
+C 0x5C86 los dos bits de la columna: hay medio byte de sobra
+C 0x5C86 lo que se corre la ventana entre casilla y casilla
+C 0x6062 sesenta
+C 0x6716 56 losetas
+C 0x6720 cuatro bytes, y uno a cero por la derecha
+C 0xA777 la fila de la V
+C 0xA77D su tecla
+C 0xA789 entre 0 y 1
+C 0xA795 0xFF: ninguno
+D 0x1063 0x1065 suelto_1063 Dos ceros
+D 0x1065 0x3765 dibujos Mascara y dibujo, tres bytes por linea
+D 0x3765 0x37AD cara_de_las_vidas Tres por tres casillas
+D 0x37AD 0x37B6 colores_de_las_vidas Del Spectrum
+D 0x37B6 0x37E3 colores_del_logotipo Quince por tres casillas, encima del marco
+D 0x3AEC 0x3B22 clase_de_cada_loseta 0 pared, 1 suelo, 2 bola, 3 bola gorda, 4 bola mala, 5 enterrada, 6 y 7 rayas, 8 rodillo, 9 cepo, 10 guante
+D 0x3C2B 0x3C35 pestanieo Que gesto toca
+D 0x3C35 0x3D55 dibujos_de_mad_mix Seis gestos, cuatro direcciones, tres partes y cuatro pasos
+D 0x3D55 0x3D65 una_sola_direccion Lo que queda de lo pedido
+D 0x3D65 0x3DCA salto_normal Altura, sombra, bolas enterradas y sonido, linea a linea
+D 0x3DCA 0x3DDA saltito El del cepo, el de las rayas y el del guante
+D 0x3DDA 0x3E08 salto_envenenado Y el del empujon de la calavera
+D 0x3E64 0x3E78 que_hace_cada_clase Diez rutinas
+D 0x3E78 0x3E79 var_3E78 Las vidas
+D 0x3E79 0x3E87 mensaje_escondido Una flecha y AQUI PILLIN, justo detras del contador de vidas
+D 0x3E87 0x3E8F variables_3E87 los puntos; el nivel por el que se empieza; el nivel; las bolas comidas; las bolas que hay que comer
+D 0x3E8F 0x3F8C ficha_del_nivel Donde se copia la del nivel; lo que trae la cinta es de un nivel que no esta
+D 0x3F8C 0x3FDE variables_3F8C por donde hay paso; la linea en que se pinta el cuerpo; los pasos de esta vuelta; la linea en que se pinta el pie; el paso de la animacion; 
+D 0x4116 0x4117 suelto_4116 Nadie lo usa
+D 0x416B 0x416D var_416B El salto que toca
+D 0x41B3 0x41BB donde_va_cada_vida Columna y linea, en puntos
+D 0x41D6 0x41D7 var_41D6 El paso de las rayas
+D 0x42E1 0x4359 sitio_de_cada_estrella Sesenta: columna y linea
+D 0x43A3 0x43AC laberinto_de_cada_nivel Dentro de los tres de su grupo
+D 0x43AC 0x43AD un_nivel_mas Un decimo valor que no se usa
+D 0x43AD 0x43B2 mad_mix_al_empezar Paso, cuerpo, pasos, y pie
+D 0x4465 0x4471 listas_de_reventar Seis, una por clase de bicho
+D 0x4471 0x449D reventones Dibujo a dibujo, un cero y los puntos en decenas
+D 0x450D 0x4515 potencias_de_diez 10.000, 1.000, 100 y 10
+D 0x4619 0x4637 dibujos_del_fantasma De frente, de espaldas y asustado
+D 0x4637 0x4647 balanceo_del_fantasma Balanceo del fantasma
+D 0x4766 0x476E losetas_de_la_bola_mala La misma ocho veces
+D 0x476E 0x4778 dibujos_del_vampiro De frente y de espaldas
+D 0x4778 0x4788 balanceo_del_vampiro Balanceo del vampiro
+D 0x4876 0x4886 fuerza_del_empujon Pasos por vuelta
+D 0x4886 0x488A balanceo_de_la_calavera Balanceo de la calavera
+D 0x488A 0x4894 dibujos_de_la_calavera De frente y de espaldas
+D 0x49BE 0x49C4 losetas_de_la_bola_que_se_hunde Losetas de la bola que se hunde
+D 0x49C4 0x49CE dibujos_del_monstruo De frente y de espaldas
+D 0x49CE 0x49D6 saltos_del_monstruo La altura en cada paso
+D 0x49D6 0x49DF salto_por_encima_del_rodillo La altura en cada paso
+D 0x4AE7 0x4AE8 suelto_4AE7 Un exx al que no se llega
+D 0x4B3C 0x4B3D suelto_4B3C Un exx al que no se llega
+D 0x4B75 0x4B85 direccion_contraria Direccion contraria
+D 0x4B85 0x4B87 variables_4B85 la cuenta de la animacion; el paso de los pies
+D 0x4B87 0x4B8B pies Cuatro pasos
+D 0x4B8B 0x4BA4 altura_al_salir_del_pozo Altura al salir del pozo
+D 0x4C9F 0x4CA3 variables_4C9F la X del rodillo que abre; la Y del rodillo que abre
+D 0x4EDF 0x4EF0 como_se_frena_la_bola Pasos por vuelta
+D 0x4EF0 0x4F34 dibujos_de_la_bola Diecisiete por direccion
+D 0x4F34 0x4F44 rumbo_entre_los_que_haya Rumbo entre los que haya
+D 0x509A 0x509B suelto_509A Un ret al que no se llega
+D 0x509B 0x509D variables_509B si la vida extra ha pasado justo por debajo; si el de la prisa ha pasado justo por debajo
+D 0x509D 0x50A5 saltitos_de_la_vida_extra Saltitos de la vida extra
+D 0x50A5 0x50AD saltitos_al_huir Saltitos al huir
+D 0x51A2 0x51A6 variables_51A2 el sitio del de la prisa; la Y del de la prisa
+D 0x51A6 0x51A8 suelto_51A6 Suelto 51a6
+D 0x51A8 0x51A9 var_51A8 Hacia donde va el de la prisa
+D 0x51A9 0x51B2 dibujos_del_de_la_prisa De frente
+D 0x51B2 0x51BB dibujos_del_de_la_prisa_de_espaldas Dibujos del de la prisa de espaldas
+D 0x52AC 0x52AD var_52AC La cuenta de la maceta
+D 0x52AD 0x52B3 empujon_a_la_maceta Pasos por vuelta
+D 0x52B3 0x5303 maceta_en_el_pozo_paso_a_paso Cuanto dura y a que altura
+D 0x5399 0x53AE salto_con_el_guante Salto con el guante
+D 0x53AE 0x53C4 temblor_del_guante Temblor del guante
+D 0x54BD 0x54CA texto_game_over Columna, linea, color y letras
+D 0x54CA 0x555A muerte_pinchado Altura y tres partes, 36 vueltas
+D 0x5569 0x556A var_5569 Un cero, por si hay que ensenar
+D 0x5595 0x559C resto_del_color_del_borde Un trozo de rutina
+D 0x559C 0x55A1 suelto_559C Se guarda un 7 en 0x559D y nadie lo lee
+D 0x572E 0x5730 var_572E La pila mientras se pinta
+D 0x578B 0x578C var_578B Lo que se corre la ventana
+D 0x594B 0x5993 colores_de_las_letras Nueve juegos de ocho lineas
+D 0x59C1 0x5AF1 letras De la A a la Z, las cifras y el espacio, ocho bytes cada una
+D 0x5B00 0x5B02 var_5B00 El numero al azar de antes
+D 0x5C7B 0x5C7D variables_5C7B si hay que volver a dar los colores; el color que se ve
+D 0x60A0 0x60AE los_dos_puntos_de_cada_estrella Lo que tiene que estar negro, y el punto
+D 0x60AE 0x61E8 colores_del_marco 157 parejas: color del Spectrum y cuantas casillas
+D 0x620C 0x6214 valores_del_vdp Del 7 al 0
+D 0x62CB 0x62D1 resto_62CB Un trozo de apunta_para_leer
+D 0x62E7 0x6300 relleno_62E7 Relleno 62e7
+D 0x6300 0x6380 colores_del_msx El byte de color del MSX para cada uno de los 128 del Spectrum
+D 0x6465 0x6469 pasos_de_la_momia Pasos de la momia
+D 0x6469 0x6471 dibujos_de_la_momia De frente y de espaldas
+D 0x64C8 0x64CA var_64C8 El hueco siguiente de la lista de figuras
+D 0x653A 0x66DE tabla_de_dibujos Ciento cinco: lineas, tres bytes de ancho y donde esta
+D 0x66F6 0x6711 los_tres_grupos_de_niveles Fichas, bloques, losetas, y a cero lo que se alarga el poder
+D 0x6750 0x6769 texto_press_fire Columna, linea, color y letras
+D 0x6769 0x6788 texto_ready Tres lineas
+D 0x6788 0x67A4 texto_ok Tres lineas
+D 0x67A4 0x67AC texto_score Columna, linea, color y letras
+D 0x67AC 0x67B6 texto_de_los_puntos Seis cifras; la ultima siempre es 0
+D 0x67B6 0x67C1 texto_stage Y el numero
+D 0x67C1 0x67C2 suelto_67C1 Un espacio con el bit 7
+D 0x67C2 0x67CA grupo_en_curso Fichas, bloques, losetas y lo que se alarga el poder
+D 0x67CA 0x67CB partidas_jugadas A cero cada vez que cambia el grupo
+D 0x67CB 0x75CB losetas_del_castillo Cincuenta y seis, de 32 por 16 puntos; niveles 1 a 3 y 7 a 9
+D 0x75CB 0x7751 laberinto_del_nivel_3 Bloques; un cero y N son N ceros
+D 0x7751 0x78D8 laberinto_del_nivel_2 Bloques; un cero y N son N ceros
+D 0x78D8 0x79F4 laberinto_del_nivel_1 Bloques; un cero y N son N ceros
+D 0x79F4 0x7D14 bloques_del_castillo Doscientos, de cuatro losetas
+D 0x7D14 0x800B fichas_de_los_niveles_1_a_3 253 bytes cada una
+D 0x800B 0x8E0B losetas_de_la_montania Cincuenta y seis; niveles 4 a 6
+D 0x8E0B 0x8F51 laberinto_del_nivel_4 Bloques; un cero y N son N ceros
+D 0x8F51 0x906D laberinto_del_nivel_5 Bloques; un cero y N son N ceros
+D 0x906D 0x918B laberinto_del_nivel_6 Bloques; un cero y N son N ceros
+D 0x918B 0x942B bloques_de_la_montania Ciento sesenta y ocho, de cuatro losetas
+D 0x942B 0x9722 fichas_de_los_niveles_4_a_6 253 bytes cada una
+D 0x9722 0x9841 laberinto_del_nivel_7 Bloques; un cero y N son N ceros
+D 0x9841 0x99BD laberinto_del_nivel_8 Bloques; un cero y N son N ceros
+D 0x99BD 0x9ADD laberinto_del_nivel_9 Bloques; un cero y N son N ceros
+D 0x9ADD 0x9DD4 fichas_de_los_niveles_7_a_9 253 bytes cada una
+D 0xA216 0xA2D6 periodos El periodo del PSG para cada nota, 96
+D 0xA2D6 0xA2F4 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0xA2F4 0xA3A2 estado_de_la_musica La voz, el tempo, los registros del PSG y las tres fichas de 46 bytes
+D 0xA3A2 0xA40B instrumentos Siete, de quince bytes
+D 0xA40B 0xA417 ruidos Dos, de seis bytes
+D 0xA417 0xA441 donde_empieza_cada_frase Siete; las demas entradas llevan a la primera voz
+D 0xA441 0xA6D2 frases_de_la_musica Las siete
+D 0xA6D2 0xA701 musica_voz_1 La partitura, primera voz
+D 0xA701 0xA730 musica_voz_2 La partitura, segunda voz
+D 0xA730 0xA777 musica_voz_3 La partitura, tercera voz
+D 0xA790 0xA791 var_A790 Si la musica esta quitada
+D 0xA7B0 0xA7DD sonidos Quince: la voz y la partitura
+D 0xA7DD 0xA7DE var_A7DD El sonido pedido
+D 0xA7DE 0xA8DE partituras_de_los_sonidos Partituras de los sonidos
+D 0xA8EF 0xB6D1 marco 1.777 parejas: cuantos y que byte, columna a columna
+D 0xB6D1 0xB6D2 suelto_B6D1 Suelto b6d1
+D 0xB6E5 0xB704 relleno_B6E5 Todo a 0x1F
+D 0xB704 0xB72C bufer_de_la_ventana Aqui empieza; en la cinta trae un trozo de otra cosa

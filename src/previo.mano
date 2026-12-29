@@ -1,0 +1,164 @@
+# Mad Mix 2, previo: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.txt y work/gen.py)
+L 0x1063 linea_siguiente_en_la_vram Al acabar una casilla pasa a la de al lado
+L 0x1071 casilla_a_vram De la linea B y la columna C, en puntos, a HL
+L 0x108A ensenia_un_dibujo D filas de E casillas, de la memoria a la VRAM
+L 0x10B0 mando_de_antes Teclado o palanca; lo tiene el juego, aqui nadie lo llama
+L 0x10C1 mira_las_cinco B parejas de fila y bit
+L 0x10CC no_esta_pulsada Mete un cero
+L 0x10CF tecla_siguiente De la lista de fila y bit
+L 0x10E2 mira_una_tecla Z si esta pulsada
+L 0x10ED palanca_de_antes Lee la palanca; aqui nadie lo llama
+L 0x111A espera_una_tecla Cualquiera
+L 0x1120 espera_que_suelten Todas
+L 0x1126 fila_de_antes Lee una fila del teclado; nadie lo llama
+L 0x1135 hay_alguna_tecla Mira las nueve filas; Z si no hay ninguna
+L 0x114A borra_la_pantalla Puntos y colores
+L 0x1162 escribe_un_texto El color, y letras hasta la que lleva el bit 7
+L 0x1190 una_letra Sus ocho puntos y su color
+L 0x121D escribe_los_textos Columna, linea y texto, hasta un 0xFF
+L 0x123B colores_de_un_dibujo Los del Spectrum, pasados a los del MSX
+L 0x1392 mira_la_clave Ocho teclas seguidas en los creditos; si falla una, vuelve
+L 0x139E tecla_de_la_clave Compara su fila entera del teclado
+L 0x13C8 no_es_la_clave Sin hacer nada
+L 0x13C9 destello Pone el borde de ese color diez cuadros
+L 0x1447 prepara_la_pantalla SCREEN 2, con la VRAM limpia
+L 0x1458 manda_los_registros Los ocho del VDP
+L 0x1473 borra_los_puntos Los 16 KB
+L 0x147D llena_los_colores Todos con el valor de B
+L 0x1490 llena_los_nombres Por columnas de ocho casillas: asi un dibujo se manda seguido de arriba abajo
+L 0x14A9 enciende_la_pantalla El registro 1
+L 0x14B4 llena_la_vram BC bytes con el valor de A
+L 0x14C6 un_byte_a_vram A, en HL
+L 0x14D0 copia_a_vram BC bytes de HL a DE
+L 0x14E2 a_la_vram_de_antes Igual que copia_a_vram; nadie lo llama
+L 0x14F3 apunta_para_escribir HL, la direccion de la VRAM
+L 0x1500 apunta_para_escribir_de Como apunta_para_escribir, con DE; nadie lo llama
+L 0x150D color_del_msx El color del Spectrum que hay en A, traducido
+L 0x1680 pon_la_interrupcion En 0x0038, y calla las voces
+L 0x1692 interrupcion_del_menu Solo la musica
+L 0x16BA color_del_borde Registro 7
+L 0x16C2 empieza PARA EL CASETE, los creditos y el menu
+L 0x16E4 creditos El rotulo y quien lo hizo, hasta que se toca algo
+L 0x1728 menu Teclado o palanca, elegir teclas y empezar
+L 0x1731 mira_el_menu Si no se toca nada en un rato, vuelven los creditos
+L 0x175F se_cansa_de_esperar Descuenta y sigue
+L 0x176F pon_el_mando_elegido Copia TECLADO o JOYSTICK dentro del menu
+L 0x178C empieza_el_juego Pide el casete, ensenia el dibujo y vuelve al lector
+L 0x17A6 espera_un_rato Sesenta y cuatro cuadros, o hasta que se toca algo
+L 0x17B2 han_tocado_algo Puede ser la clave
+L 0x21C7 empieza_la_musica Sus tres voces
+L 0x21E2 calla_la_musica Las tres voces, a nada
+L 0x21F7 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x2216 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x2224 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x2243 lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x2252 es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x2265 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x227D deja_la_partitura Guarda por donde va y pone la duracion
+L 0x228F sigue_la_nota Un cuadro menos de esta nota
+L 0x22A4 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x22E5 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x2348 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x237A envolvente_del_ruido Mueve el periodo del ruido
+L 0x23C4 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x23DC arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x23F4 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x2410 orden_volumen El byte que sigue es el volumen
+L 0x2419 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x242E orden_mezcla Tono, ruido o los dos
+L 0x2439 orden_fin Calla la voz
+L 0x245E orden_tempo Saca el tempo de una division
+L 0x2478 orden_ruido Fija el periodo del ruido
+L 0x248C orden_silencio Espera sin tocar
+L 0x2490 orden_desde_el_principio La partitura otra vez desde el comienzo
+L 0x249F orden_ligadura Suma varias duraciones
+L 0x24C2 orden_dan_vueltas Marca que envolventes se repiten
+L 0x24D6 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x251F orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x2559 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x2576 orden_frase Salta a una frase y guarda por donde iba
+L 0x2592 orden_fin_de_frase Sigue donde estaba antes de la frase
+L 0x25A3 orden_transporte Sube o baja las notas de esta voz
+L 0x25AD transporte_de_la_voz HL, donde se guarda
+L 0x25B8 multiplica HL = A por DE
+L 0x25CD divide BC entre DE
+L 0x25E7 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0x25F4 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0x2B6A redefine_y_vuelve_al_teclado Las teclas nuevas valen para el teclado, asi que lo elige
+L 0x2B73 mira_el_1_al_5 Las opciones del menu, un bit por cada una
+L 0x2B91 redefine_las_teclas Seis: pausa, fuego, arriba, abajo, izquierda y derecha
+L 0x2C9C acaba_de_elegir_teclas Borra y vuelve
+L 0x2C9F nombre_de_una_tecla Escribe el de las que no son una letra
+L 0x2CB4 espera_y_borra Una cuenta de 65536, y pantalla limpia
+L 0x2DE5 empieza_a_apuntar Quita las marcas del teclado
+L 0x2DF6 pide_una_tecla La apunta con su fila y su bit; si ya se ha usado, pide otra
+L 0x2E82 pantalla_de_mientras_carga El dibujo en blanco y negro que se queda hasta que entra el juego
+L 0x2EEC apaga_la_pantalla El registro 1
+L 0x2EF7 enciende_al_acabar_el_cuadro El registro 1
+C 0x1392 las interrupciones, puestas: los halt esperan al cuadro
+C 0x139B hasta que se pulse la siguiente
+C 0x13A9 las filas van al reves: 0 es pulsada
+C 0x13AA tiene que estar esa y ninguna otra de su fila
+C 0x13B6 rojo oscuro
+C 0x13BB van ocho bien: S, P, A, B, I, L, A, O
+C 0x13C2 0x56 es la marca que el juego compara antes de quitar una vida
+C 0x13C8 la que se ha tocado no era la que tocaba
+C 0x16C2 la pila del lector, para volver a el
+C 0x16C6 la del menu, por debajo de 0x1000
+C 0x16EB B y C: columna 9 de la pantalla, arriba del todo
+C 0x16F1 el rotulo: 13 casillas de ancho
+C 0x172E 128 vueltas sin tocar nada
+C 0x173E el 1 y el 0 van en bits distintos de E
+C 0x1740 el 0: a jugar
+C 0x174B el 2: elegir teclas
+C 0x1755 el 1: cambia entre teclado y palanca
+C 0x175A entre 0 y 1
+C 0x1775 diez letras cada uno
+C 0x177B salta los diez de TECLADO
+C 0x178C sin musica desde aqui
+C 0x1793 PON EN MARCHA EL CASETE
+C 0x17A1 y el lector sigue con las dos mitades del juego
+C 0x17A7 poco mas de un segundo
+D 0x1000 0x1003 eleccion El mando, si se sigue por donde ibas, y la marca de la clave; el juego lo lee ahi
+D 0x1003 0x100D teclas_del_juego Fila y bit: espacio, Q, A, O y P
+D 0x100D 0x100F tecla_de_pausa Fila y bit: la H
+D 0x100F 0x1043 sin_usar_100F Todo a 0xFF
+D 0x1043 0x1060 hueco_1043 A cero
+D 0x11D5 0x121D colores_de_las_letras Nueve juegos de ocho lineas
+D 0x1262 0x1392 letras Los dos puntos, las cifras y de la A a la Z, ocho bytes cada una
+D 0x13D9 0x13E9 clave Fila y bit de S, P, A, B, I, L, A y O
+D 0x13E9 0x13FB texto_para_el_casete Columna, linea, color y letras
+D 0x13FB 0x142A texto_del_titulo EN EL CASTILLO DE LOS FANTASMAS
+D 0x142A 0x1447 texto_pon_el_casete Columna, linea, color y letras
+D 0x146B 0x1473 valores_del_vdp Del 7 al 0
+D 0x1516 0x1600 resto_del_juego_1516 Lo mismo que hay ahi en el juego: se quedo en la memoria al hacer la cinta
+D 0x1600 0x1680 colores_del_msx El byte de color del MSX para cada uno de los 128 del Spectrum
+D 0x16C1 0x16C2 hueco_16C1 A cero
+D 0x176B 0x176F variables_176B la cuenta para que vuelvan los creditos; la pila del lector
+D 0x17B8 0x1805 texto_de_los_creditos Programa, graficos y musica
+D 0x1805 0x1836 texto_del_menu Lo elegido se copia dentro
+D 0x1836 0x184A los_dos_mandos TECLADO y JOYSTICK
+D 0x184A 0x1B8A rotulo El MAD MIX 2, 8 filas de 13 casillas
+D 0x1B8A 0x1BF2 colores_del_rotulo Del Spectrum
+D 0x1BF2 0x1F32 letras_grandes De la A a la Z, 32 bytes cada una
+D 0x1F32 0x2112 letras_grandes_que_faltan Lo que cae entre la Z y las cifras
+D 0x2112 0x2132 espacio_grande En blanco
+D 0x2609 0x26C9 periodos El periodo del PSG para cada nota, 96
+D 0x26C9 0x26E7 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x26E7 0x2795 estado_de_la_musica La voz, el tempo, los registros del PSG y las tres fichas de 46 bytes
+D 0x2795 0x27FE instrumentos Siete, de quince bytes
+D 0x27FE 0x280A ruidos Dos, de seis bytes
+D 0x280A 0x2834 donde_empieza_cada_frase Siete; las demas entradas llevan a la primera voz
+D 0x2834 0x2AC5 frases_de_la_musica Las siete
+D 0x2AC5 0x2AF4 musica_voz_1 La partitura, primera voz
+D 0x2AF4 0x2B23 musica_voz_2 La partitura, segunda voz
+D 0x2B23 0x2B6A musica_voz_3 La partitura, tercera voz
+D 0x2B86 0x2B90 teclas_del_menu Fila y bit del 1, 2, 3, 4 y 0
+D 0x2B90 0x2B91 cero_2B90 Se pone a cero y nadie lo mira
+D 0x2CBF 0x2D1B rotulos_de_las_teclas PAUSA, FUEGO, ARRIBA, ABAJO, IZQUIERDA y DERECHA
+D 0x2D1B 0x2DE5 nombres_de_las_teclas Cuantas letras, color y nombre
+D 0x2E37 0x2E7F teclado Las 72 teclas, por filas; con el bit 7, ya elegida
+D 0x2E7F 0x2E82 variables_2E7F donde se apunta la tecla; la tecla pulsada
+D 0x2F08 0x2F1D resto_2F08 Un trozo de las rutinas de encender la pantalla
+D 0x2F1D 0x471D puntos_de_la_pantalla_de_mientras_carga 6.144 bytes
+D 0x471D 0x49D0 resto_del_juego_471D 690 bytes iguales a los que tiene ahi el juego

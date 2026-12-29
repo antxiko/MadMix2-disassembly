@@ -1,0 +1,8 @@
+# Mad Mix 2, fad: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.txt y work/gen.py)
+L 0xA3B8 sube_la_pantalla Puntos, y colores del Spectrum
+L 0xA3E6 sube_un_tercio Sube un tercio
+L 0xA413 sube_los_colores Sube los colores
+L 0xA581 empieza Las casillas en orden, y la pantalla
+L 0xA599 apunta_para_escribir HL, la direccion de la VRAM
+D 0x88B8 0xA3B8 anuncio No juegues con tu vida: los puntos y los colores, como los del Spectrum
+D 0xA45C 0xA581 colores_del_spectrum Y lo que sobra

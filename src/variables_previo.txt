@@ -1,0 +1,24 @@
+1000 si se juega con la palanca
+1001 si se sigue desde el ultimo grupo de niveles
+1002 la marca de la clave
+1003 las teclas del juego
+100d la tecla de pausa
+176b la cuenta para que vuelvan los creditos
+176d la pila del lector
+26e7 que voz es
+26e8 el tempo
+26e9 la copia de los registros del PSG
+26ef el periodo del ruido
+26f0 la mezcla de los canales
+26f1 la copia de los volumenes
+26f4 las fichas de las voces
+277e las cuentas del ruido
+2788 que envolventes se repiten
+2789 el ruido de base
+278a lo que suma su envolvente
+278b que voz lleva el ruido
+278c por donde seguir en cada voz
+2792 el transporte de cada voz
+2b90 un byte a cero
+2e7f donde se apunta la tecla
+2e81 la tecla pulsada

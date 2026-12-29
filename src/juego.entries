@@ -1,0 +1,37 @@
+0x1060  # jp del lector
+0x3FDE  # lo que hace la clase 1 de loseta, tabla de 0x3E64
+0x4006  # lo que hace la clase 2 de loseta, tabla de 0x3E64
+0x406B  # lo que hace la clase 3 de loseta, tabla de 0x3E64
+0x40A4  # lo que hace la clase 4 de loseta, tabla de 0x3E64
+0x40B6  # lo que hace la clase 5 de loseta, tabla de 0x3E64
+0x40D5  # lo que hace la clase 6 de loseta, tabla de 0x3E64
+0x40FD  # lo que hace la clase 7 de loseta, tabla de 0x3E64
+0x4115  # lo que hace la clase 8 de loseta, tabla de 0x3E64
+0x4117  # nadie la llama
+0x412B  # lo que hace la clase 10 de loseta, tabla de 0x3E64
+0x4151  # lo que hace la clase 9 de loseta, tabla de 0x3E64
+0x556A  # la interrupcion, puesta en 0x0038
+0x5760  # nadie la llama
+0x581D  # nadie la llama
+0x58BF  # nadie la llama
+0x6270  # nadie la llama
+0x628C  # nadie la llama
+0x62B5  # nadie la llama
+0x62D1  # nadie la llama
+0x62DE  # nadie la llama
+0xA01D  # orden 0x80 de la musica, tabla de 0xA2D6
+0xA026  # orden 0x83 de la musica, tabla de 0xA2D6
+0xA03B  # orden 0x81 de la musica, tabla de 0xA2D6
+0xA046  # orden 0x8B de la musica, tabla de 0xA2D6
+0xA06B  # orden 0x85 de la musica, tabla de 0xA2D6
+0xA085  # orden 0x88 de la musica, tabla de 0xA2D6
+0xA099  # orden 0x84 de la musica, tabla de 0xA2D6
+0xA09D  # orden 0x82 de la musica, tabla de 0xA2D6
+0xA0AC  # orden 0x86 de la musica, tabla de 0xA2D6
+0xA0CF  # orden 0x8A de la musica, tabla de 0xA2D6
+0xA0E3  # orden 0x87 de la musica, tabla de 0xA2D6
+0xA12C  # orden 0x89 de la musica, tabla de 0xA2D6
+0xA183  # orden 0x8C de la musica, tabla de 0xA2D6
+0xA19F  # orden 0x8D de la musica, tabla de 0xA2D6
+0xA1B0  # orden 0x8E de la musica, tabla de 0xA2D6
+0xB6E3  # nadie la llama

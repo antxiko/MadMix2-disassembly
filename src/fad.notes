@@ -1,0 +1,78 @@
+# Generado por tools/anota.py a partir de src/fad.mano. No se edita.
+L 0xA3B8 sube_la_pantalla Puntos, y colores del Spectrum
+L 0xA3E6 sube_un_tercio Sube un tercio
+L 0xA413 sube_los_colores Sube los colores
+L 0xA581 empieza Las casillas en orden, y la pantalla
+L 0xA599 apunta_para_escribir HL, la direccion de la VRAM
+D 0x88B8 0xA3B8 anuncio No juegues con tu vida: los puntos y los colores, como los del Spectrum
+D 0xA45C 0xA581 colores_del_spectrum Y lo que sobra
+C 0xa3b8 no juegues con tu vida
+C 0xa3c1 copia no juegues con tu vida
+C 0xa3c3 sin interrupciones mientras: sube los colores
+C 0xa3c4 sube los colores
+C 0xa3c7 A a cero, y sin acarreo
+C 0xa3c8 al VDP
+C 0xa3cc al VDP
+C 0xa3d3 lo escribe dentro de la instruccion de 0xA3E6
+C 0xa3d6 sube un tercio
+C 0xa3db lo escribe dentro de la instruccion de 0xA3E6
+C 0xa3de sube un tercio
+C 0xa3e3 lo escribe dentro de la instruccion de 0xA3E6
+C 0xa3e6 el numero se escribe aqui desde 0xA3D3 y 0xA3DB y 0xA3E3: al VDP
+C 0xa3e8 lee el byte que toca: a la VRAM
+C 0xa3e9 a la VRAM
+C 0xa3ed lee el byte que toca: a la VRAM
+C 0xa3ee a la VRAM
+C 0xa3f2 lee el byte que toca: a la VRAM
+C 0xa3f3 a la VRAM
+C 0xa3f7 lee el byte que toca: a la VRAM
+C 0xa3f8 a la VRAM
+C 0xa3fc lee el byte que toca: a la VRAM
+C 0xa3fd a la VRAM
+C 0xa401 lee el byte que toca: a la VRAM
+C 0xa402 a la VRAM
+C 0xa406 lee el byte que toca: a la VRAM
+C 0xa407 a la VRAM
+C 0xa40b lee el byte que toca: a la VRAM
+C 0xa40c a la VRAM
+C 0xa40f no: sube un tercio
+C 0xa412 fin de sube_un_tercio
+C 0xa413 A a cero, y sin acarreo
+C 0xa414 al VDP
+C 0xa418 al VDP
+C 0xa424 lee el byte que toca: a la VRAM
+C 0xa425 a la VRAM
+C 0xa42a lee el byte que toca: a la VRAM
+C 0xa42b a la VRAM
+C 0xa430 lee el byte que toca: a la VRAM
+C 0xa431 a la VRAM
+C 0xa436 lee el byte que toca: a la VRAM
+C 0xa437 a la VRAM
+C 0xa43c lee el byte que toca: a la VRAM
+C 0xa43d a la VRAM
+C 0xa442 lee el byte que toca: a la VRAM
+C 0xa443 a la VRAM
+C 0xa448 lee el byte que toca: a la VRAM
+C 0xa449 a la VRAM
+C 0xa44e lee el byte que toca: a la VRAM
+C 0xa44f a la VRAM
+C 0xa454 HL al byte siguiente, para la proxima
+C 0xa455 repite desde 0xA423, B vueltas: a la VRAM
+C 0xa458 no: atras, a 0xA423: a la VRAM
+C 0xa45b fin de sube_los_colores
+C 0xa581 sin interrupciones mientras: HL, la direccion de la VRAM
+C 0xa585 HL, la direccion de la VRAM
+C 0xa58e a la VRAM
+C 0xa591 BC, una vuelta menos
+C 0xa592 queda algo en BC?
+C 0xa593 cero si los dos bytes de BC lo son
+C 0xa594 no: atras, a 0xA58D: a la VRAM
+C 0xa596 puntos, y colores del Spectrum
+C 0xa599 guarda A y banderas: hace falta para otra cosa (al VDP)
+C 0xa59a al VDP
+C 0xa59d al VDP
+C 0xa5a4 al VDP
+C 0xa5a6 A y banderas otra vez, como en 0xA599
+C 0xa5b0 fin de apunta_para_escribir
+L 0xa423 sube_los_colores_1
+L 0xa58d empieza_1

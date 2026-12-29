@@ -1,0 +1,440 @@
+# Generado por tools/anota.py a partir de src/topo.mano. No se edita.
+L 0x88BB casillas_de_antes Nadie la llama
+L 0x8B79 interrupcion_de_la_presentacion Sube la imagen que ya esta hecha
+L 0x8B98 donde_va_cada_pieza_de_antes Copia de la otra; nadie la llama
+L 0x8C35 sube_la_imagen Del bufer a la VRAM
+L 0x8DCC suelto_8DCC Nadie lo llama
+L 0x88B8 presentacion El logotipo, letra a letra
+L 0x88D1 empieza_la_presentacion Prepara los dibujos corridos y mueve las bolas
+L 0x899B prepara_un_dibujo Con su mascara, y corrido 2, 4 y 6 puntos
+L 0x89EA corre_un_dibujo Dos puntos a la derecha
+L 0x8A5D corre_la_mascara Un punto, metiendo unos
+L 0x8A68 corre_los_puntos Un punto, metiendo ceros
+L 0x8A96 pinta_el_letrero_que_gira Pinta el letrero que gira
+L 0x8AE1 mueve_las_piezas Cada una, segun su lista
+L 0x8B08 mueve_en_vertical Mueve en vertical
+L 0x8B1E mueve_en_horizontal Mueve en horizontal
+L 0x8B35 mira_si_han_llegado_todas Mira si han llegado todas
+L 0x8B5C donde_va_cada_pieza Donde va cada pieza
+L 0x8BB5 linea_del_bufer HL, el byte de la linea B y la columna C
+L 0x8BCD pinta_las_piezas Pinta las piezas
+L 0x8BFE lee_la_palabra HL = lo que hay en HL
+L 0x8C03 pinta_con_mascara Con la pila, que va mas deprisa
+L 0x8C73 borra_el_bufer Borra el bufer
+L 0x8D48 apunta_para_escribir HL, la direccion de la VRAM
+L 0x8D60 prepara_la_pantalla Registros, puntos, casillas y colores
+L 0x8D71 pon_los_registros Los ocho del VDP
+L 0x8D8C borra_los_puntos A cero
+L 0x8D96 llena_los_colores Con el valor B
+L 0x8D9C llena_de_un_valor DE veces B, desde HL
+L 0x8DA8 casillas_en_orden Por columnas dentro de cada tercio
+L 0x8DC1 enciende_la_pantalla Registro 1
+L 0x8DDF pon_la_interrupcion HL, en 0x0038
+D 0x8999 0x899B relleno_8999 Relleno entre rutinas
+D 0x8A74 0x8A96 linea_a_medias Linea a medias
+D 0x8AD5 0x8AE1 letrero_que_gira Donde esta cada uno
+D 0x8B5B 0x8B5C cuantas_piezas Cuantas piezas
+D 0x8CA8 0x8D48 piezas_del_logotipo Ocho fichas de veinte bytes
+D 0x8D84 0x8D8C valores_del_vdp Del 7 al 0
+D 0x8DEA 0x8DF3 estado_de_la_presentacion Estado de la presentacion
+D 0x8DF3 0xA443 dibujos_del_logotipo Y las listas de como se mueve cada pieza
+C 0x88b8 prepara los dibujos corridos y mueve las bolas
+C 0x88bb sin interrupciones mientras: HL, la direccion de la VRAM
+C 0x88bf HL, la direccion de la VRAM
+C 0x88c8 a la VRAM
+C 0x88cb BC, una vuelta menos
+C 0x88cc queda algo en BC?
+C 0x88cd cero si los dos bytes de BC lo son
+C 0x88ce no: atras, a 0x88C7: a la VRAM
+C 0x88d0 fin de casillas_de_antes
+C 0x88d1 sin interrupciones mientras: registros, puntos, casillas y colores
+C 0x88d2 registros, puntos, casillas y colores
+C 0x88db con su mascara, y corrido 2, 4 y 6 puntos
+C 0x88e4 con su mascara, y corrido 2, 4 y 6 puntos
+C 0x88ed con su mascara, y corrido 2, 4 y 6 puntos
+C 0x88f0 A a cero, y sin acarreo
+C 0x88f7 ocho fichas de veinte bytes
+C 0x88ff la rutina: sube la imagen que ya esta hecha
+C 0x8902 HL, en 0x0038
+C 0x8907 cada una, segun su lista
+C 0x890d mira si A es cero
+C 0x890e no: atras, a 0x890A: borra el bufer
+C 0x8910 borra el bufer
+C 0x8915 donde va cada pieza
+C 0x891a pinta las piezas
+C 0x891f mira si han llegado todas
+C 0x8925 mira si A es cero
+C 0x8926 no: adelante, a 0x892F
+C 0x892d atras, a 0x8905: cada una, segun su lista
+C 0x8932 mira si A es cero
+C 0x8933 no: atras, a 0x892F
+C 0x8935 A a cero, y sin acarreo
+C 0x893e cada una, segun su lista
+C 0x8944 mira si A es cero
+C 0x8945 no: atras, a 0x8941: borra el bufer
+C 0x8947 borra el bufer
+C 0x894c donde va cada pieza
+C 0x8951 pinta las piezas
+C 0x8956 mira si han llegado todas
+C 0x895c mira si A es cero
+C 0x895d no: adelante, a 0x8966
+C 0x8964 atras, a 0x893C: cada una, segun su lista
+C 0x8969 mira si A es cero
+C 0x896a no: atras, a 0x8966
+C 0x896c A a cero, y sin acarreo
+C 0x8970 estado de la presentacion
+C 0x8976 mira si A es cero
+C 0x8977 no: atras, a 0x8973: pinta el letrero que gira
+C 0x8979 pinta el letrero que gira
+C 0x897e pinta las piezas
+C 0x8986 estado de la presentacion
+C 0x898a estado de la presentacion
+C 0x898f no: atras, a 0x8973: pinta el letrero que gira
+C 0x8994 mira si A es cero
+C 0x8995 no: atras, a 0x8991
+C 0x8997 sin interrupciones: va a usar la pila o el VDP
+C 0x8998 fin de empieza_la_presentacion
+C 0x899b lee el byte que toca: relleno entre rutinas
+C 0x899c relleno entre rutinas
+C 0x899f lo guarda donde apunta DE: relleno entre rutinas
+C 0x89a0 DE al byte siguiente, para la proxima
+C 0x89a1 HL al byte siguiente, que es el que toca
+C 0x89a2 lee el byte que toca
+C 0x89a3 lo guarda donde apunta DE
+C 0x89a4 dos bytes por punto: mascara y dibujo
+C 0x89a8 HL al byte siguiente, para la proxima
+C 0x89a9 DE al byte siguiente, para la proxima
+C 0x89aa guarda HL: el bucle lo gasta
+C 0x89ab relleno entre rutinas
+C 0x89af guarda HL: hace falta para otra cosa (dos bytes por punto: mascara y dibujo)
+C 0x89b4 dos bytes por punto: mascara y dibujo
+C 0x89b6 guarda HL: hace falta para otra cosa
+C 0x89b7 guarda BC: hace falta para otra cosa (dos bytes por punto: mascara y dibujo)
+C 0x89bf dos bytes por punto: mascara y dibujo
+C 0x89c6 BC otra vez, como en 0x89B7
+C 0x89c7 HL otra vez, como en 0x89B6
+C 0x89c8 HL al byte siguiente, para la proxima
+C 0x89ca no: atras, a 0x89B6
+C 0x89cc HL otra vez, como en 0x89AF
+C 0x89d6 repite desde 0x89AF, B vueltas: dos bytes por punto: mascara y dibujo
+C 0x89d8 HL otra vez, como en 0x89AA
+C 0x89db guarda HL mientras llama a corre_un_dibujo
+C 0x89dc guarda A y banderas mientras llama a corre_un_dibujo
+C 0x89dd guarda A en el otro juego: dos puntos a la derecha
+C 0x89de dos puntos a la derecha
+C 0x89e1 A y banderas otra vez, como en 0x89DC
+C 0x89e2 HL otra vez, como en 0x89DB
+C 0x89e7 no: atras, a 0x89DB: dos puntos a la derecha
+C 0x89e9 fin de prepara_un_dibujo
+C 0x89ea relleno entre rutinas
+C 0x89ee lo guarda donde apunta DE: relleno entre rutinas
+C 0x89ef DE al byte siguiente, para la proxima
+C 0x89f3 la mitad: mascara y dibujo van aparte
+C 0x89f6 lo guarda donde apunta DE: la mitad: mascara y dibujo van aparte
+C 0x89f7 DE al byte siguiente, para la proxima
+C 0x89f9 guarda BC mientras llama a corre_la_mascara y corre_los_puntos
+C 0x89fa guarda HL mientras llama a corre_la_mascara y corre_los_puntos
+C 0x89fb guarda DE mientras llama a corre_la_mascara y corre_los_puntos
+C 0x89fc guarda A en el otro juego
+C 0x89fe recupera el A guardado: linea a medias
+C 0x89ff guarda BC: el bucle lo gasta
+C 0x8a00 linea a medias
+C 0x8a03 guarda DE: el bucle lo gasta
+C 0x8a05 0 vueltas
+C 0x8a07 guarda BC: el bucle lo gasta
+C 0x8a08 copia BC bytes de HL a DE en: linea a medias
+C 0x8a0a HL pasa a DE, y al reves
+C 0x8a0d HL al byte siguiente, para la proxima
+C 0x8a0e BC otra vez, como en 0x8A07
+C 0x8a0f HL pasa a DE, y al reves
+C 0x8a10 copia BC bytes de HL a DE
+C 0x8a12 A a cero, para un punto, metiendo unos
+C 0x8a13 lo guarda donde apunta DE
+C 0x8a14 DE otra vez: un punto, metiendo unos
+C 0x8a15 BC otra vez: un punto, metiendo unos
+C 0x8a16 guarda BC mientras llama a corre_la_mascara
+C 0x8a17 guarda BC mientras llama a corre_la_mascara
+C 0x8a18 un punto, metiendo unos
+C 0x8a1b BC otra vez, como en 0x8A17
+C 0x8a1c repite desde 0x8A17, B vueltas: un punto, metiendo unos
+C 0x8a1e BC otra vez, como en 0x8A16
+C 0x8a23 HL pasa a DE, y al reves
+C 0x8a24 guarda BC mientras llama a corre_los_puntos
+C 0x8a25 un punto, metiendo ceros
+C 0x8a28 BC otra vez: linea a medias
+C 0x8a29 repite desde 0x8A24, B vueltas: un punto, metiendo ceros
+C 0x8a2b DE otra vez: linea a medias
+C 0x8a2c linea a medias
+C 0x8a33 entre 2: linea a medias
+C 0x8a36 guarda HL: hace falta para otra cosa
+C 0x8a37 guarda BC: hace falta para otra cosa (la mitad: mascara y dibujo van aparte)
+C 0x8a3f la mitad: mascara y dibujo van aparte
+C 0x8a47 BC otra vez, como en 0x8A37
+C 0x8a48 HL otra vez, como en 0x8A36
+C 0x8a49 HL al byte siguiente, para la proxima
+C 0x8a4b no: atras, a 0x8A36
+C 0x8a4d HL otra vez, como en 0x89FA
+C 0x8a57 BC otra vez, como en 0x89F9
+C 0x8a59 no: atras, a 0x89F9
+C 0x8a5c fin de corre_un_dibujo
+C 0x8a5d guarda DE: hace falta para otra cosa
+C 0x8a5e acarreo: corre_la_mascara dice que no
+C 0x8a5f lee el byte que toca
+C 0x8a61 lo guarda donde apunta DE
+C 0x8a62 DE al byte siguiente, para la proxima
+C 0x8a64 no: atras, a 0x8A5F
+C 0x8a66 DE otra vez, como en 0x8A5D
+C 0x8a67 fin de corre_la_mascara
+C 0x8a68 guarda DE: hace falta para otra cosa
+C 0x8a69 mira si A es cero
+C 0x8a6a lee el byte que toca
+C 0x8a6d lo guarda donde apunta DE
+C 0x8a6e DE al byte siguiente, para la proxima
+C 0x8a70 no: atras, a 0x8A6A
+C 0x8a72 DE otra vez, como en 0x8A68
+C 0x8a73 fin de corre_los_puntos
+C 0x8a96 estado de la presentacion
+C 0x8a99 x 4: estado de la presentacion
+C 0x8a9a x 4: estado de la presentacion
+C 0x8a9e donde esta cada uno
+C 0x8aa3 HL al byte siguiente de donde esta cada uno
+C 0x8aa5 HL al byte siguiente de donde esta cada uno
+C 0x8aa6 guarda HL mientras llama a linea_del_bufer
+C 0x8aa7 HL, el byte de la linea B y la columna C
+C 0x8aaa HL pasa a DE: HL, el byte de la linea B y la columna C
+C 0x8aab HL otra vez: HL = lo que hay en HL
+C 0x8aac HL = lo que hay en HL
+C 0x8ab0 HL al byte siguiente, que es el que toca
+C 0x8ab2 HL al byte siguiente, para la proxima
+C 0x8ab6 lo escribe dentro de la instruccion de 0x8ACA
+C 0x8aba lo escribe dentro de la instruccion de 0x8AC1
+C 0x8ac0 sale de pinta_el_letrero_que_gira si es mayor o igual
+C 0x8ac1 el numero se escribe aqui desde 0x8ABA
+C 0x8ac3 lee el byte que toca
+C 0x8ac4 lo guarda donde apunta DE
+C 0x8ac5 HL al byte siguiente, para la proxima
+C 0x8ac8 no: atras, a 0x8AC3
+C 0x8aca el numero se escribe aqui desde 0x8AB6
+C 0x8ad2 repite desde 0x8ABD, B vueltas
+C 0x8ad4 fin de pinta_el_letrero_que_gira
+C 0x8ae8 cambia al otro juego de registros
+C 0x8aef lee el byte que toca
+C 0x8af0 es 0xFF?
+C 0x8af2 si: adelante, a 0x8B02
+C 0x8af4 mueve en vertical
+C 0x8af7 HL al byte siguiente, para la proxima
+C 0x8af8 mueve en horizontal
+C 0x8afb HL al byte siguiente, para la proxima
+C 0x8b02 vuelve a los de antes
+C 0x8b03 IX + DE
+C 0x8b05 repite desde 0x8AE8, B vueltas
+C 0x8b07 fin de mueve_las_piezas
+C 0x8b0a no: adelante, a 0x8B13
+C 0x8b12 fin de mueve_en_vertical
+C 0x8b1d fin de mueve_en_vertical
+C 0x8b1e lee el byte que toca
+C 0x8b21 no: adelante, a 0x8B2A
+C 0x8b29 fin de mueve_en_horizontal
+C 0x8b34 fin de mueve_en_horizontal
+C 0x8b3d cuantas piezas
+C 0x8b48 lee el byte que toca
+C 0x8b49 es 0xFF?
+C 0x8b4b no: adelante, a 0x8B4E: cuantas piezas
+C 0x8b4e IX + DE
+C 0x8b50 repite desde 0x8B42, B vueltas
+C 0x8b52 cuantas piezas
+C 0x8b56 sale de mira_si_han_llegado_todas si no es igual (cuantas piezas)
+C 0x8b5a fin de mira_si_han_llegado_todas
+C 0x8b63 cambia al otro juego de registros: HL, el byte de la linea B y la columna C
+C 0x8b6a HL, el byte de la linea B y la columna C
+C 0x8b73 vuelve a los de antes
+C 0x8b74 IX + DE
+C 0x8b76 repite desde 0x8B63, B vueltas: HL, el byte de la linea B y la columna C
+C 0x8b78 fin de donde_va_cada_pieza
+C 0x8b79 sin interrupciones mientras: al VDP
+C 0x8b7a guarda A y banderas mientras llama a sube_la_imagen
+C 0x8b7b al VDP
+C 0x8b7d es cero? (al VDP)
+C 0x8b7e segun el signo, adelante
+C 0x8b84 mira si A es cero
+C 0x8b85 si: adelante, a 0x8B94
+C 0x8b87 guarda BC mientras llama a sube_la_imagen
+C 0x8b88 guarda DE mientras llama a sube_la_imagen
+C 0x8b89 guarda HL mientras llama a sube_la_imagen
+C 0x8b8a A a cero, y sin acarreo
+C 0x8b8e del bufer a la VRAM
+C 0x8b91 HL otra vez, como en 0x8B89
+C 0x8b92 DE otra vez, como en 0x8B88
+C 0x8b93 BC otra vez, como en 0x8B87
+C 0x8b94 A y banderas otra vez, como en 0x8B7A
+C 0x8b95 vuelven las interrupciones, y con ellas la musica
+C 0x8b9f cambia al otro juego de registros: HL, el byte de la linea B y la columna C
+C 0x8ba6 HL, el byte de la linea B y la columna C
+C 0x8baf vuelve a los de antes
+C 0x8bb0 IX + DE
+C 0x8bb2 repite desde 0x8B9F, B vueltas: HL, el byte de la linea B y la columna C
+C 0x8bb4 fin de donde_va_cada_pieza_de_antes
+C 0x8bbc treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bbd treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bbe treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bbf treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bc0 treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bc1 treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bc3 treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bc5 treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bcc fin de linea_del_bufer
+C 0x8bd4 cambia al otro juego de registros
+C 0x8bd5 IX pasa a HL
+C 0x8bd7 y ya esta en HL
+C 0x8be5 HL = lo que hay en HL
+C 0x8bf5 con la pila, que va mas deprisa
+C 0x8bf8 vuelve a los de antes
+C 0x8bf9 IX + DE
+C 0x8bfb repite desde 0x8BD4, B vueltas
+C 0x8bfd fin de pinta_las_piezas
+C 0x8bfe lee el byte que toca
+C 0x8bff HL al byte siguiente, que es el que toca
+C 0x8c02 fin de lee_la_palabra
+C 0x8c07 sin interrupciones: va a usar la pila o el VDP
+C 0x8c09 HL al byte siguiente, que es el que toca
+C 0x8c0e lo escribe dentro de la instruccion de 0x8C29
+C 0x8c12 HL al byte siguiente, para la proxima
+C 0x8c13 lo escribe dentro de la instruccion de 0x8C1D
+C 0x8c17 HL pasa a DE, y al reves
+C 0x8c1b no: adelante, a 0x8C2F
+C 0x8c1d el numero se escribe aqui desde 0x8C13
+C 0x8c1f lee el byte que toca
+C 0x8c20 saca DE, que se guardo antes de llegar aqui
+C 0x8c23 lo guarda donde apunta HL
+C 0x8c26 no: atras, a 0x8C1F
+C 0x8c29 el numero se escribe aqui desde 0x8C0E
+C 0x8c2d repite desde 0x8C18, B vueltas
+C 0x8c33 vuelven las interrupciones, y con ellas la musica
+C 0x8c34 fin de pinta_con_mascara
+C 0x8c3b adelante, a 0x8C4D: 32 vueltas
+C 0x8c44 adelante, a 0x8C4D: 32 vueltas
+C 0x8c4d 32 vueltas
+C 0x8c4f HL, la direccion de la VRAM
+C 0x8c52 guarda HL: hace falta para otra cosa (a la VRAM)
+C 0x8c53 guarda DE: hace falta para otra cosa (a la VRAM)
+C 0x8c56 lee el byte que toca: a la VRAM
+C 0x8c57 a la VRAM
+C 0x8c62 no: atras, a 0x8C56: a la VRAM
+C 0x8c65 DE otra vez, como en 0x8C53
+C 0x8c67 HL otra vez, como en 0x8C52
+C 0x8c70 repite desde 0x8C4F, 32 vueltas: HL, la direccion de la VRAM
+C 0x8c72 fin de sube_la_imagen
+C 0x8c73 sin interrupciones mientras: 96 vueltas
+C 0x8c7e 96 vueltas
+C 0x8c80 guarda DE: se saca mas adelante, en otra parte
+C 0x8c81 guarda DE: se saca mas adelante, en otra parte
+C 0x8c82 guarda DE: se saca mas adelante, en otra parte
+C 0x8c83 guarda DE: se saca mas adelante, en otra parte
+C 0x8c84 guarda DE: se saca mas adelante, en otra parte
+C 0x8c85 guarda DE: se saca mas adelante, en otra parte
+C 0x8c86 guarda DE: se saca mas adelante, en otra parte
+C 0x8c87 guarda DE: se saca mas adelante, en otra parte
+C 0x8c88 guarda DE: se saca mas adelante, en otra parte
+C 0x8c89 guarda DE: se saca mas adelante, en otra parte
+C 0x8c8a guarda DE: se saca mas adelante, en otra parte
+C 0x8c8b guarda DE: se saca mas adelante, en otra parte
+C 0x8c8c guarda DE: se saca mas adelante, en otra parte
+C 0x8c8d guarda DE: se saca mas adelante, en otra parte
+C 0x8c8e guarda DE: se saca mas adelante, en otra parte
+C 0x8c8f guarda DE: se saca mas adelante, en otra parte
+C 0x8c90 guarda DE: se saca mas adelante, en otra parte
+C 0x8c91 guarda DE: se saca mas adelante, en otra parte
+C 0x8c92 guarda DE: se saca mas adelante, en otra parte
+C 0x8c93 guarda DE: se saca mas adelante, en otra parte
+C 0x8c94 guarda DE: se saca mas adelante, en otra parte
+C 0x8c95 guarda DE: se saca mas adelante, en otra parte
+C 0x8c96 guarda DE: se saca mas adelante, en otra parte
+C 0x8c97 guarda DE: se saca mas adelante, en otra parte
+C 0x8c98 guarda DE: se saca mas adelante, en otra parte
+C 0x8c99 guarda DE: se saca mas adelante, en otra parte
+C 0x8c9a guarda DE: se saca mas adelante, en otra parte
+C 0x8c9b guarda DE: se saca mas adelante, en otra parte
+C 0x8c9c guarda DE: se saca mas adelante, en otra parte
+C 0x8c9d guarda DE: se saca mas adelante, en otra parte
+C 0x8c9e guarda DE: se saca mas adelante, en otra parte
+C 0x8c9f guarda DE: se saca mas adelante, en otra parte
+C 0x8ca0 repite desde 0x8C80, 96 vueltas
+C 0x8ca6 vuelven las interrupciones, y con ellas la musica
+C 0x8ca7 fin de borra_el_bufer
+C 0x8d48 guarda A y banderas: hace falta para otra cosa (al VDP)
+C 0x8d49 al VDP
+C 0x8d4c al VDP
+C 0x8d53 al VDP
+C 0x8d55 A y banderas otra vez, como en 0x8D48
+C 0x8d5f fin de apunta_para_escribir
+C 0x8d60 los ocho del VDP
+C 0x8d63 A cero
+C 0x8d66 por columnas dentro de cada tercio
+C 0x8d6b con el valor B
+C 0x8d6e registro 1
+C 0x8d73 del 7 al 0
+C 0x8d81 no: atras, a 0x8D78
+C 0x8d83 fin de pon_los_registros
+C 0x8d92 0 vueltas
+C 0x8d94 DE veces B, desde HL
+C 0x8d9c HL, la direccion de la VRAM
+C 0x8da3 DE, una vuelta menos
+C 0x8da4 queda algo en DE?
+C 0x8da5 cero si los dos bytes de DE lo son
+C 0x8da6 no: atras, a 0x8DA1
+C 0x8dab HL, la direccion de la VRAM
+C 0x8db0 3 vueltas
+C 0x8db2 A a cero, y sin acarreo
+C 0x8db7 no: atras, a 0x8DB3
+C 0x8dbc no: atras, a 0x8DB3
+C 0x8dbe repite desde 0x8DB2, 3 vueltas
+C 0x8dc0 fin de casillas_en_orden
+C 0x8dcb fin de enciende_la_pantalla
+C 0x8dd6 copia BC bytes de HL a DE
+C 0x8dd8 lo guarda donde apunta HL
+C 0x8ddc copia BC bytes de HL a DE
+C 0x8dde fin de suelto_8DCC
+C 0x8ddf sin interrupciones: va a usar la pila o el VDP
+C 0x8de8 vuelven las interrupciones, y con ellas la musica
+C 0x8de9 fin de pon_la_interrupcion
+L 0x88c7 casillas_de_antes_1
+L 0x8905 empieza_la_presentacion_1
+L 0x890a empieza_la_presentacion_2
+L 0x892f empieza_la_presentacion_3
+L 0x893c empieza_la_presentacion_4
+L 0x8941 empieza_la_presentacion_5
+L 0x8966 empieza_la_presentacion_6
+L 0x8973 empieza_la_presentacion_7
+L 0x8991 empieza_la_presentacion_8
+L 0x89af prepara_un_dibujo_1
+L 0x89b6 prepara_un_dibujo_2
+L 0x89db prepara_un_dibujo_3
+L 0x89f9 corre_un_dibujo_1
+L 0x8a17 corre_un_dibujo_2
+L 0x8a24 corre_un_dibujo_3
+L 0x8a36 corre_un_dibujo_4
+L 0x8a5f corre_la_mascara_1
+L 0x8a6a corre_los_puntos_1
+L 0x8abd pinta_el_letrero_que_gira_1
+L 0x8ac3 pinta_el_letrero_que_gira_2
+L 0x8ae8 mueve_las_piezas_1
+L 0x8b02 mueve_las_piezas_2
+L 0x8b13 mueve_en_vertical_1
+L 0x8b2a mueve_en_horizontal_1
+L 0x8b42 mira_si_han_llegado_todas_1
+L 0x8b4e mira_si_han_llegado_todas_2
+L 0x8b63 donde_va_cada_pieza_1
+L 0x8b94 interrupcion_de_la_presentacion_1
+L 0x8b9f donde_va_cada_pieza_de_antes_1
+L 0x8bd4 pinta_las_piezas_1
+L 0x8c18 pinta_con_mascara_1
+L 0x8c1f pinta_con_mascara_2
+L 0x8c2f pinta_con_mascara_3
+L 0x8c4d sube_la_imagen_1
+L 0x8c4f sube_la_imagen_2
+L 0x8c56 sube_la_imagen_3
+L 0x8c80 borra_el_bufer_1
+L 0x8d78 pon_los_registros_1
+L 0x8da1 llena_de_un_valor_1
+L 0x8db2 casillas_en_orden_1
+L 0x8db3 casillas_en_orden_2

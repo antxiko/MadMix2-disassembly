@@ -1,0 +1,148 @@
+1000 si se juega con la palanca
+1001 si se sigue desde el ultimo grupo de niveles
+1002 la marca de la clave
+1003 las teclas del juego
+100d la tecla de pausa
+3e78 las vidas
+3e87 los puntos
+3e89 el nivel por el que se empieza
+3e8a el nivel
+3e8b las bolas comidas
+3e8d las bolas que hay que comer
+3e8f el color del laberinto
+3e90 cuantas filas de bloques
+3e91 el laberinto comprimido
+3e93 la X de Mad Mix
+3e95 la Y de Mad Mix
+3e99 lo que dura el poder en este nivel
+3e9a lo que tarda en volver un bicho
+3e9b cada cuanto plantan o entierran
+3e9c cuantos fantasmas
+3e9d los fantasmas
+3ebd cuantos vampiros
+3ebe los vampiros
+3ede cuantas calaveras
+3edf las calaveras
+3eff cuantas momias
+3f00 las momias
+3f18 cuantos monstruos
+3f19 los monstruos
+3f2b el estado de la vida extra
+3f2c el sitio de la vida extra
+3f2e la Y de la vida extra
+3f30 lo que le queda a la vida extra
+3f32 hacia donde va la vida extra
+3f33 la X del primer pozo
+3f35 la Y del primer pozo
+3f37 la X del segundo pozo
+3f39 la Y del segundo pozo
+3f3b cuantos rodillos
+3f3c los rodillos
+3f46 cuantas bolas de piedra
+3f47 las bolas de piedra
+3f67 cuantas macetas
+3f68 las macetas
+3f88 las cuentas en que sale el de la prisa
+3f8c por donde hay paso
+3f8d la linea en que se pinta el cuerpo
+3f8e los pasos de esta vuelta
+3f90 la linea en que se pinta el pie
+3f91 el paso de la animacion
+3f92 hacia donde va Mad Mix
+3f93 la altura de Mad Mix
+3f94 la X de la ventana
+3f96 la Y de la ventana
+3f98 la ultima direccion
+3f99 hacia donde lo empujan
+3f9a cuantas vueltas lo empujan
+3f9b el gesto
+3f9c la cuenta del pestanieo
+3f9d que dibujo del cuerpo toca
+3f9e si acaba de apretar el fuego
+3f9f si el fuego ya estaba apretado
+3fa0 el mando de esta vuelta
+3fa1 por donde va el salto
+3fa2 si esta en el aire
+3fa3 la sombra
+3fa4 si el cepo esta cerrado
+3fa5 lo que queda de poder
+3fa6 el poder, byte alto
+3fa7 lo que queda de prisa
+3fa8 si el rodillo abre el paso
+3fa9 si esta empujando un rodillo
+3faa la cara que pone
+3fac lo que queda de guante
+3fad lo que queda de muerte
+3fae de que muere
+3faf si muere al llegar al suelo
+3fb0 si un pozo esta tapado
+3fb1 lo que queda del empujon de la calavera
+3fb2 lo que queda del empujon de la momia
+3fb3 lo que baja la momia al empujar
+3fb4 lo que queda de veneno
+3fb5 el estado del de la prisa
+3fb6 lo que le queda al de la prisa
+3fb7 el paso del de la prisa
+3fb8 cuantas figuras hay apuntadas
+3fb9 que clase de bicho se mira
+3fba los que revientan
+416b el salto que toca
+41d6 el paso de las rayas
+4b85 la cuenta de la animacion
+4b86 el paso de los pies
+4c9f la X del rodillo que abre
+4ca1 la Y del rodillo que abre
+509b si la vida extra ha pasado justo por debajo
+509c si el de la prisa ha pasado justo por debajo
+51a2 el sitio del de la prisa
+51a4 la Y del de la prisa
+51a8 hacia donde va el de la prisa
+52ac la cuenta de la maceta
+5569 un cero, por si hay que ensenar
+559d el color del borde, dentro del ld
+5602 lo que falta hasta la linea siguiente, dentro del ld
+5656 lo que falta hasta la linea siguiente, dentro del ld
+56b8 lo que falta hasta la linea siguiente, dentro del ld
+5725 lo que falta hasta la linea siguiente, dentro del ld
+572e la pila mientras se pinta
+578b lo que se corre la ventana
+5b00 el numero al azar de antes
+5c7b si hay que volver a dar los colores
+5c7c el color que se ve
+64c8 el hueco siguiente de la lista de figuras
+67c2 las fichas de estos tres niveles
+67c4 los bloques de estos tres niveles
+67c6 las losetas de estos tres niveles
+67c8 lo que se alarga el poder
+67ca las partidas jugadas
+a2f4 que voz es
+a2f5 el tempo
+a2f6 la copia de los registros del PSG
+a2fc el periodo del ruido
+a2fd la mezcla de los canales
+a2fe la copia de los volumenes
+a301 las fichas de las voces
+a38b las cuentas del ruido
+a38c la espera del ruido, parte 2
+a395 que envolventes se repiten
+a396 el ruido de base
+a397 lo que suma su envolvente
+a398 que voz lleva el ruido
+a399 por donde seguir en cada voz
+a39f el transporte de cada voz
+a790 si la musica esta quitada
+a7dd el sonido pedido
+a900 las casillas del laberinto
+b700 el bufer de la ventana
+b704 la ventana en el bufer
+ca00 los bytes girados
+cb00 que loseta se ve por cada una
+cb22 la bola enterrada
+cb23 la que asoma
+cb24 la que asoma mas
+cb26 las rayas
+cb29 las rayas al reves
+cb2a el cepo
+cb35 la trampa del guante
+cb39 las losetas corridas
+dcb9 la lista de figuras por pintar

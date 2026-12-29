@@ -1,0 +1,4 @@
+0xC350  # BLOAD,R
+0xC381  # tres entradas mas, para las ranuras de antes; nadie las llama
+0xC386  # lo mismo
+0xC38B  # lo mismo

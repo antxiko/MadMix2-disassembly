@@ -1,0 +1,53 @@
+# Mad Mix 2, topo: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.txt y work/gen.py)
+L 0x88BB casillas_de_antes Nadie la llama
+L 0x8B79 interrupcion_de_la_presentacion Sube la imagen que ya esta hecha
+L 0x8B98 donde_va_cada_pieza_de_antes Copia de la otra; nadie la llama
+L 0x8C35 sube_la_imagen Del bufer a la VRAM
+L 0x8DCC suelto_8DCC Nadie lo llama
+L 0x88B8 presentacion El logotipo, letra a letra
+L 0x88D1 empieza_la_presentacion Prepara los dibujos corridos y mueve las bolas
+L 0x899B prepara_un_dibujo Con su mascara, y corrido 2, 4 y 6 puntos
+L 0x89EA corre_un_dibujo Dos puntos a la derecha
+L 0x8A5D corre_la_mascara Un punto, metiendo unos
+L 0x8A68 corre_los_puntos Un punto, metiendo ceros
+L 0x8A96 pinta_el_letrero_que_gira Pinta el letrero que gira
+L 0x8AE1 mueve_las_piezas Cada una, segun su lista
+L 0x8B08 mueve_en_vertical Mueve en vertical
+L 0x8B1E mueve_en_horizontal Mueve en horizontal
+L 0x8B35 mira_si_han_llegado_todas Mira si han llegado todas
+L 0x8B5C donde_va_cada_pieza Donde va cada pieza
+L 0x8BB5 linea_del_bufer HL, el byte de la linea B y la columna C
+L 0x8BCD pinta_las_piezas Pinta las piezas
+L 0x8BFE lee_la_palabra HL = lo que hay en HL
+L 0x8C03 pinta_con_mascara Con la pila, que va mas deprisa
+L 0x8C73 borra_el_bufer Borra el bufer
+L 0x8D48 apunta_para_escribir HL, la direccion de la VRAM
+L 0x8D60 prepara_la_pantalla Registros, puntos, casillas y colores
+L 0x8D71 pon_los_registros Los ocho del VDP
+L 0x8D8C borra_los_puntos A cero
+L 0x8D96 llena_los_colores Con el valor B
+L 0x8D9C llena_de_un_valor DE veces B, desde HL
+L 0x8DA8 casillas_en_orden Por columnas dentro de cada tercio
+L 0x8DC1 enciende_la_pantalla Registro 1
+L 0x8DDF pon_la_interrupcion HL, en 0x0038
+C 0x89a4 dos bytes por punto: mascara y dibujo
+C 0x89b4 dos bytes por punto: mascara y dibujo
+C 0x89bf dos bytes por punto: mascara y dibujo
+C 0x89f3 la mitad: mascara y dibujo van aparte
+C 0x8a3f la mitad: mascara y dibujo van aparte
+C 0x8bbc treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bbd treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bbe treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bbf treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bc0 treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bc1 treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bc3 treinta y dos bytes por linea, y ocho puntos por columna
+C 0x8bc5 treinta y dos bytes por linea, y ocho puntos por columna
+D 0x8999 0x899B relleno_8999 Relleno entre rutinas
+D 0x8A74 0x8A96 linea_a_medias Linea a medias
+D 0x8AD5 0x8AE1 letrero_que_gira Donde esta cada uno
+D 0x8B5B 0x8B5C cuantas_piezas Cuantas piezas
+D 0x8CA8 0x8D48 piezas_del_logotipo Ocho fichas de veinte bytes
+D 0x8D84 0x8D8C valores_del_vdp Del 7 al 0
+D 0x8DEA 0x8DF3 estado_de_la_presentacion Estado de la presentacion
+D 0x8DF3 0xA443 dibujos_del_logotipo Y las listas de como se mueve cada pieza

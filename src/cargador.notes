@@ -1,0 +1,98 @@
+# Generado por tools/anota.py a partir de src/cargador.mano. No se edita.
+L 0xC350 busca_la_ram_y_sigue Si no hay 64 KB, vuelve al BASIC y lo dice
+L 0xC381 ram_0_de_antes Nadie la llama
+L 0xC386 ram_1_de_antes Nadie la llama
+L 0xC38B ram_2_de_antes Nadie la llama
+L 0xC390 ram_en_la_pagina_0 Ram en la pagina 0
+L 0xC395 ram_en_la_pagina_1 Ram en la pagina 1
+L 0xC39A ram_en_la_pagina_2 Ram en la pagina 2
+L 0xC3AF cambia_de_ranura La secundaria y la primaria, solo los bits de esa pagina
+L 0xC3C7 busca_la_ram En las paginas 0, 1 y 2
+L 0xC416 guarda_las_ranuras Las que hay
+L 0xC41B guarda_las_nuevas Las de la RAM
+L 0xC428 busca_en_una_pagina Prueba las dieciseis ranuras
+D 0xC366 0xC368 hueco_C366 A cero
+D 0xC453 0xC458 ranuras_encontradas En que ranura esta la RAM de cada pagina
+D 0xC458 0xC4D1 buscador_mudado Lo que se copia a 0xAF00: la ENASLT de la BIOS, para poder cambiar la pagina 0
+C 0xc350 A cero
+C 0xc354 la rutina: si no hay 64 KB, vuelve al BASIC y lo dice
+C 0xc357 en las paginas 0, 1 y 2
+C 0xc35d mira si A es cero
+C 0xc35e si: adelante, a 0xC368: ram en la pagina 2
+C 0xc360 A cero
+C 0xc364 vuelven las interrupciones, y con ellas la musica
+C 0xc365 fin de busca_la_ram_y_sigue
+C 0xc368 ram en la pagina 2
+C 0xc36b ram en la pagina 1
+C 0xc36e ram en la pagina 0
+C 0xc377 la rutina: el lector, que se ha mudado ahi
+C 0xc37d guarda DE: se saca mas adelante, en otra parte
+C 0xc37e copia BC bytes de HL a DE en: la rutina
+C 0xc380 fin de busca_la_ram_y_sigue
+C 0xc384 adelante, a 0xC39F
+C 0xc389 adelante, a 0xC3A5
+C 0xc38e adelante, a 0xC3AB
+C 0xc393 adelante, a 0xC39F
+C 0xc398 adelante, a 0xC3A5
+C 0xc39d adelante, a 0xC3AB
+C 0xc3a3 la secundaria y la primaria, solo los bits de esa pagina
+C 0xc3a9 la secundaria y la primaria, solo los bits de esa pagina
+C 0xc3af sin interrupciones: va a usar la pila o el VDP
+C 0xc3b0 lee el byte que toca
+C 0xc3bd lee el byte que toca
+C 0xc3c0 las ranuras de las cuatro paginas
+C 0xc3c4 las ranuras de las cuatro paginas
+C 0xc3c6 fin de cambia_de_ranura
+C 0xc3c7 sin interrupciones mientras: las que hay
+C 0xc3c8 A a cero, y sin acarreo
+C 0xc3cf guarda A y banderas mientras llama a guarda_las_ranuras y busca_en_una_pagina
+C 0xc3d0 las que hay
+C 0xc3d6 lo escribe dentro de la instruccion de 0xC433
+C 0xc3dc prueba las dieciseis ranuras
+C 0xc3e2 prueba las dieciseis ranuras
+C 0xc3e8 mira si A es cero
+C 0xc3e9 no: adelante, a 0xC406: en que ranura esta la RAM de cada pagina
+C 0xc3ec lo que se copia a 0xAF00
+C 0xc3f5 copia lo que se copia
+C 0xc3fa lo escribe dentro de la instruccion de 0xC433
+C 0xc400 prueba las dieciseis ranuras
+C 0xc403 las de la RAM
+C 0xc406 en que ranura esta la RAM de cada pagina
+C 0xc409 las ranuras de las cuatro paginas
+C 0xc411 A y banderas otra vez, como en 0xC3CF
+C 0xc415 fin de busca_la_ram
+C 0xc416 en que ranura esta la RAM de cada pagina
+C 0xc419 adelante, a 0xC41E: las ranuras de las cuatro paginas
+C 0xc41e las ranuras de las cuatro paginas
+C 0xc420 lo guarda donde apunta HL: las ranuras de las cuatro paginas
+C 0xc421 HL al byte siguiente, que es el que toca
+C 0xc426 lo guarda donde apunta HL
+C 0xc427 fin de guarda_las_nuevas
+C 0xc42e 4 vueltas
+C 0xc430 guarda A y banderas mientras llama a la BIOS
+C 0xc431 guarda BC mientras llama a la BIOS
+C 0xc432 guarda HL mientras llama a la BIOS
+C 0xc436 HL otra vez, como en 0xC432
+C 0xc437 lee el byte que toca
+C 0xc439 lo guarda donde apunta HL
+C 0xc43a lee el byte que toca
+C 0xc43d lo guarda donde apunta HL
+C 0xc43e lee el byte que toca
+C 0xc440 no: adelante, a 0xC450
+C 0xc442 BC otra vez, como en 0xC431
+C 0xc443 A y banderas otra vez, como en 0xC430
+C 0xc446 repite desde 0xC430, 4 vueltas
+C 0xc44a no: atras, a 0xC42C: 4 vueltas
+C 0xc44f fin de busca_en_una_pagina
+C 0xc450 saca BC, que se guardo antes de llegar aqui
+C 0xc451 saca A y banderas, que se guardo antes de llegar aqui
+C 0xc452 fin de busca_en_una_pagina
+L 0xc368 busca_la_ram_y_sigue_1
+L 0xc39f ram_en_la_pagina_2_1
+L 0xc3a5 ram_en_la_pagina_2_2
+L 0xc3ab ram_en_la_pagina_2_3
+L 0xc406 busca_la_ram_1
+L 0xc41e guarda_las_nuevas_1
+L 0xc42c busca_en_una_pagina_1
+L 0xc430 busca_en_una_pagina_2
+L 0xc450 busca_en_una_pagina_3

@@ -1,0 +1,9 @@
+# Mad Mix 2, lector: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.txt y work/gen.py)
+L 0x0100 lee_los_cinco_bloques Un anuncio, la presentacion, los creditos con el menu y las dos mitades del juego
+L 0x015C lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX
+L 0x01EF espera_dos_cambios Un pulso entero de la cinta
+L 0x01F3 espera_un_cambio De la senal del casete, y mueve el color del borde
+L 0x0216 acaba_de_leer Para el motor y deja el borde como estaba
+L 0x022F se_borra_y_se_para Si la cinta falla: borra la memoria y se queda ahi
+D 0x022E 0x022F hueco_022E A cero
+D 0x0248 0x0249 hueco_0248 A cero

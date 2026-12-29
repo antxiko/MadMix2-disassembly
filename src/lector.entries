@@ -1,0 +1,2 @@
+0x0100  # ret del cargador, con 0x0100 en la pila
+0x0216  # la mete en la pila

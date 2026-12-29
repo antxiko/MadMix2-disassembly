@@ -1,0 +1,5 @@
+0x88B8  # call del lector
+0x88BB  # nadie la llama
+0x8B79  # la interrupcion de la presentacion, puesta en 0x0038
+0x8B98  # nadie la llama
+0x8DCC  # nadie la llama

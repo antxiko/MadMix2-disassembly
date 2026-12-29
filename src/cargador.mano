@@ -1,0 +1,16 @@
+# Mad Mix 2, cargador: lo escrito a mano (work/notas.txt, work/com.txt, work/zonas.txt y work/gen.py)
+L 0xC350 busca_la_ram_y_sigue Si no hay 64 KB, vuelve al BASIC y lo dice
+L 0xC381 ram_0_de_antes Nadie la llama
+L 0xC386 ram_1_de_antes Nadie la llama
+L 0xC38B ram_2_de_antes Nadie la llama
+L 0xC390 ram_en_la_pagina_0 Ram en la pagina 0
+L 0xC395 ram_en_la_pagina_1 Ram en la pagina 1
+L 0xC39A ram_en_la_pagina_2 Ram en la pagina 2
+L 0xC3AF cambia_de_ranura La secundaria y la primaria, solo los bits de esa pagina
+L 0xC3C7 busca_la_ram En las paginas 0, 1 y 2
+L 0xC416 guarda_las_ranuras Las que hay
+L 0xC41B guarda_las_nuevas Las de la RAM
+L 0xC428 busca_en_una_pagina Prueba las dieciseis ranuras
+D 0xC366 0xC368 hueco_C366 A cero
+D 0xC453 0xC458 ranuras_encontradas En que ranura esta la RAM de cada pagina
+D 0xC458 0xC4D1 buscador_mudado Lo que se copia a 0xAF00: la ENASLT de la BIOS, para poder cambiar la pagina 0
